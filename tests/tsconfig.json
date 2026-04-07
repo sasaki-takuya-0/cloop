@@ -19,7 +19,8 @@
     "include": [
         "**/*.ts",
         "../src/**/*.d.ts",
-        "../src/**/*.test.ts"
+        "../src/**/*.test.ts",
+        "../extensions/cocos-cli-bridge/src/**/*.ts"
     ],
     "exclude": [
         "fixtures/**"
