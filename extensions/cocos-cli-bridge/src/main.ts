@@ -3,6 +3,7 @@ import { PortManager } from './port-manager';
 import { BridgeTcpServer } from './tcp-server';
 import { createTakeScreenshot } from './tools/screenshot';
 import { getMenuItems, executeMenuItem } from './tools/menu-items';
+import { LogBuffer, createGetLogs } from './tools/console-logs';
 
 declare const Editor: {
     App: { version: string };
@@ -12,8 +13,9 @@ declare const Editor: {
 let server: BridgeTcpServer | null = null;
 let portManager: PortManager | null = null;
 let registry: ToolRegistry | null = null;
+let logBuffer: LogBuffer | null = null;
 
-function registerBuiltinTools(reg: ToolRegistry, projectPath: string): void {
+function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: LogBuffer): void {
     reg.register('ping', 'Health check', async () => ({
         status: 'ok',
         timestamp: new Date().toISOString(),
@@ -28,13 +30,17 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string): void {
 
     reg.register('get-menu-items', 'List menu items of the editor', getMenuItems);
     reg.register('execute-menu-item', 'Execute a menu item by path', executeMenuItem);
+    reg.register('get-logs', 'Get console logs from the editor', createGetLogs(logBuf));
 }
 
 export async function load(): Promise<void> {
     const projectPath = Editor.Project.path;
 
+    logBuffer = new LogBuffer();
+    logBuffer.start();
+
     registry = new ToolRegistry();
-    registerBuiltinTools(registry, projectPath);
+    registerBuiltinTools(registry, projectPath, logBuffer);
     portManager = new PortManager(projectPath);
 
     const port = await portManager.allocatePort(19527);
@@ -50,6 +56,10 @@ export async function unload(): Promise<void> {
     if (server) {
         await server.stop();
         server = null;
+    }
+    if (logBuffer) {
+        logBuffer.stop();
+        logBuffer = null;
     }
     if (portManager) {
         portManager.removePortFile();

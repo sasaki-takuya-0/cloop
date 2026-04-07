@@ -12,6 +12,7 @@ import { BridgeStatusCommand } from './bridge-status';
 import { ScreenshotCommand } from './screenshot';
 import { GetMenuItemsCommand } from './get-menu-items';
 import { ExecuteMenuItemCommand } from './execute-menu-item';
+import { GetLogsCommand } from './get-logs';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -24,11 +25,12 @@ export { BridgeStatusCommand } from './bridge-status';
 export { ScreenshotCommand } from './screenshot';
 export { GetMenuItemsCommand } from './get-menu-items';
 export { ExecuteMenuItemCommand } from './execute-menu-item';
+export { GetLogsCommand } from './get-logs';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand;
 
 /**
  * 命令注册器
