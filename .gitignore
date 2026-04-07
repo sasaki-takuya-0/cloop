@@ -29,6 +29,7 @@ static/tools/
 
 # 构建文件
 /dist
+extensions/*/dist/
 
 # jest
 coverage
