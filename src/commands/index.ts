@@ -13,6 +13,9 @@ import { ScreenshotCommand } from './screenshot';
 import { GetMenuItemsCommand } from './get-menu-items';
 import { ExecuteMenuItemCommand } from './execute-menu-item';
 import { GetLogsCommand } from './get-logs';
+import { PlayModeCommand } from './preview';
+import { CheckCompilationCommand } from './check-compilation';
+import { ExecuteScriptCommand } from './execute-script';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -26,11 +29,14 @@ export { ScreenshotCommand } from './screenshot';
 export { GetMenuItemsCommand } from './get-menu-items';
 export { ExecuteMenuItemCommand } from './execute-menu-item';
 export { GetLogsCommand } from './get-logs';
+export { PlayModeCommand } from './preview';
+export { CheckCompilationCommand } from './check-compilation';
+export { ExecuteScriptCommand } from './execute-script';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand;
 
 /**
  * 命令注册器

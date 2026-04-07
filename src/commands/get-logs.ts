@@ -8,7 +8,7 @@ interface LogEntry {
     timestamp: string;
     level: string;
     message: string;
-    source: 'main' | 'renderer';
+    source: 'main' | 'renderer' | 'preview';
 }
 
 interface GetLogsResult {
@@ -39,6 +39,7 @@ export class GetLogsCommand extends BaseCommand {
             .option('--max-count <n>', 'Maximum number of log entries to return', parseInt, 100)
             .option('--search-text <text>', 'Filter logs by text')
             .option('--use-regex', 'Treat search-text as a regular expression')
+            .option('--source <source>', 'Log source filter (preview|renderer|main|all)', 'preview')
             .option('--json', 'Output result as JSON')
             .action(async (options: {
                 projectPath: string;
@@ -46,6 +47,7 @@ export class GetLogsCommand extends BaseCommand {
                 maxCount: number;
                 searchText?: string;
                 useRegex?: boolean;
+                source: string;
                 json?: boolean;
             }) => {
                 try {
@@ -55,6 +57,7 @@ export class GetLogsCommand extends BaseCommand {
                     const params: Record<string, unknown> = {
                         logLevel: options.logLevel,
                         maxCount: options.maxCount,
+                        source: options.source,
                     };
                     if (options.searchText) params.searchText = options.searchText;
                     if (options.useRegex) params.useRegex = true;

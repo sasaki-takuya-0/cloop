@@ -4,16 +4,65 @@ import { BridgeTcpServer } from './tcp-server';
 import { createTakeScreenshot } from './tools/screenshot';
 import { getMenuItems, executeMenuItem } from './tools/menu-items';
 import { LogBuffer, createGetLogs } from './tools/console-logs';
+import { playModeControl } from './tools/preview-control';
+import { createCheckCompilation } from './tools/check-compilation';
+import { createExecuteScript } from './tools/execute-script';
+import { executeSceneScript } from './tools/execute-scene-script';
 
 declare const Editor: {
     App: { version: string };
     Project: { path: string };
+    Message: {
+        request(module: string, method: string, ...args: unknown[]): Promise<unknown>;
+    };
 };
 
 let server: BridgeTcpServer | null = null;
 let portManager: PortManager | null = null;
 let registry: ToolRegistry | null = null;
 let logBuffer: LogBuffer | null = null;
+let previewWebContents: any = null;
+let previewWcCleanup: (() => void) | null = null;
+
+function startPreviewWebContentsTracking(): void {
+    try {
+        const { webContents, app } = require('electron');
+
+        // Check existing webContents
+        const allWc: any[] = webContents.getAllWebContents();
+        for (const wc of allWc) {
+            if (wc.getType() !== 'window') {
+                previewWebContents = wc;
+            }
+        }
+
+        // Track newly created webContents — always use the latest non-window one
+        const onWcCreated = (_event: any, wc: any) => {
+            if (wc.getType() !== 'window') {
+                previewWebContents = wc;
+            }
+            wc.once('destroyed', () => {
+                if (previewWebContents === wc) {
+                    previewWebContents = null;
+                }
+            });
+        };
+        app.on('web-contents-created', onWcCreated);
+        previewWcCleanup = () => {
+            app.removeListener('web-contents-created', onWcCreated);
+        };
+    } catch {
+        // electron not available
+    }
+}
+
+function stopPreviewWebContentsTracking(): void {
+    if (previewWcCleanup) {
+        previewWcCleanup();
+        previewWcCleanup = null;
+    }
+    previewWebContents = null;
+}
 
 function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: LogBuffer): void {
     reg.register('ping', 'Health check', async () => ({
@@ -31,6 +80,10 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('get-menu-items', 'List menu items of the editor', getMenuItems);
     reg.register('execute-menu-item', 'Execute a menu item by path', executeMenuItem);
     reg.register('get-logs', 'Get console logs from the editor', createGetLogs(logBuf));
+    reg.register('play-mode-control', 'Start or stop editor play mode', playModeControl);
+    reg.register('check-compilation', 'Run TypeScript compilation check', createCheckCompilation(projectPath));
+    reg.register('execute-script', 'Execute JavaScript code in the preview context (play mode)', createExecuteScript(() => previewWebContents));
+    reg.register('execute-scene-script', 'Execute JavaScript code in the scene context (edit mode)', executeSceneScript);
 }
 
 export async function load(): Promise<void> {
@@ -38,6 +91,8 @@ export async function load(): Promise<void> {
 
     logBuffer = new LogBuffer();
     logBuffer.start();
+
+    startPreviewWebContentsTracking();
 
     registry = new ToolRegistry();
     registerBuiltinTools(registry, projectPath, logBuffer);
@@ -57,6 +112,7 @@ export async function unload(): Promise<void> {
         await server.stop();
         server = null;
     }
+    stopPreviewWebContentsTracking();
     if (logBuffer) {
         logBuffer.stop();
         logBuffer = null;

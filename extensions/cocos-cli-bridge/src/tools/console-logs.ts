@@ -5,7 +5,7 @@ interface LogEntry {
     timestamp: string;
     level: LogLevel;
     message: string;
-    source: 'main' | 'renderer';
+    source: 'main' | 'renderer' | 'preview';
 }
 
 interface GetLogsResult {
@@ -68,7 +68,7 @@ export class LogBuffer {
         return this.totalCount;
     }
 
-    private push(level: LogLevel, message: string, source: 'main' | 'renderer'): void {
+    private push(level: LogLevel, message: string, source: 'main' | 'renderer' | 'preview'): void {
         const entry: LogEntry = {
             id: this.nextId++,
             timestamp: new Date().toISOString(),
@@ -106,18 +106,21 @@ export class LogBuffer {
 
     private hookRenderers(): void {
         try {
-            const { BrowserWindow } = require('electron');
-            const allWindows: any[] = BrowserWindow.getAllWindows();
-            for (const win of allWindows) {
-                this.hookWebContents(win.webContents);
+            const { webContents, app } = require('electron');
+
+            // Hook all existing webContents (BrowserWindow, webview, BrowserView, etc.)
+            const allWc: any[] = webContents.getAllWebContents();
+            for (const wc of allWc) {
+                this.hookWebContents(wc);
             }
-            const onCreated = (_event: any, win: any) => {
-                this.hookWebContents(win.webContents);
+
+            // Hook webContents created later (covers new windows AND embedded webviews)
+            const onWcCreated = (_event: any, wc: any) => {
+                this.hookWebContents(wc);
             };
-            const { app } = require('electron');
-            app.on('browser-window-created', onCreated);
+            app.on('web-contents-created', onWcCreated);
             this.rendererCleanups.push(() => {
-                app.removeListener('browser-window-created', onCreated);
+                app.removeListener('web-contents-created', onWcCreated);
             });
         } catch {
             // electron not available — skip renderer hooks
@@ -127,9 +130,10 @@ export class LogBuffer {
     private hookWebContents(webContents: any): void {
         if (!webContents || webContents._cloopLogHooked) return;
         webContents._cloopLogHooked = true;
+        const source = webContents.getType() === 'window' ? 'renderer' : 'preview';
         const handler = (_event: any, level: number, message: string) => {
             const logLevel = RENDERER_LEVEL_MAP[level] ?? 'log';
-            this.push(logLevel, message, 'renderer');
+            this.push(logLevel, message, source);
         };
         webContents.on('console-message', handler);
         this.rendererCleanups.push(() => {
@@ -151,12 +155,17 @@ export function createGetLogs(logBuffer: LogBuffer) {
         const maxCount = (params.maxCount as number) || 100;
         const searchText = (params.searchText as string) || '';
         const useRegex = (params.useRegex as boolean) || false;
+        const source = (params.source as string) || 'preview';
 
         const minLevel = LEVEL_ORDER[logLevel as LogLevel] ?? LEVEL_ORDER.log;
 
         let entries = logBuffer.getEntries().filter(
             e => LEVEL_ORDER[e.level] >= minLevel
         );
+
+        if (source !== 'all') {
+            entries = entries.filter(e => e.source === source);
+        }
 
         if (searchText) {
             if (useRegex) {
