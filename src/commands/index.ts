@@ -10,6 +10,8 @@ import { RunCommand } from './run';
 import { FocusWindowCommand } from './focus-window';
 import { BridgeStatusCommand } from './bridge-status';
 import { ScreenshotCommand } from './screenshot';
+import { GetMenuItemsCommand } from './get-menu-items';
+import { ExecuteMenuItemCommand } from './execute-menu-item';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -20,11 +22,13 @@ export { RunCommand } from './run';
 export { FocusWindowCommand } from './focus-window';
 export { BridgeStatusCommand } from './bridge-status';
 export { ScreenshotCommand } from './screenshot';
+export { GetMenuItemsCommand } from './get-menu-items';
+export { ExecuteMenuItemCommand } from './execute-menu-item';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand;
 
 /**
  * 命令注册器

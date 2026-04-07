@@ -2,6 +2,7 @@ import { ToolRegistry } from './tool-registry';
 import { PortManager } from './port-manager';
 import { BridgeTcpServer } from './tcp-server';
 import { createTakeScreenshot } from './tools/screenshot';
+import { getMenuItems, executeMenuItem } from './tools/menu-items';
 
 declare const Editor: {
     App: { version: string };
@@ -24,6 +25,9 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string): void {
     }));
 
     reg.register('screenshot', 'Capture a screenshot of the editor window', createTakeScreenshot(projectPath));
+
+    reg.register('get-menu-items', 'List menu items of the editor', getMenuItems);
+    reg.register('execute-menu-item', 'Execute a menu item by path', executeMenuItem);
 }
 
 export async function load(): Promise<void> {
