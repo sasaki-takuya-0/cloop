@@ -4,6 +4,7 @@
 !.vscode/
 !.github/
 !.husky/
+!.claude/
 .vscode/extensions.json
 .vscode/launch.json
 .vscode/*.code-workspace
