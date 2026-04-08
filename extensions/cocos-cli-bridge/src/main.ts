@@ -3,7 +3,7 @@ import { PortManager } from './port-manager';
 import { BridgeTcpServer } from './tcp-server';
 import { createTakeScreenshot } from './tools/screenshot';
 import { getMenuItems, executeMenuItem } from './tools/menu-items';
-import { LogBuffer, createGetLogs } from './tools/console-logs';
+import { LogBuffer, createGetLogs, createClearConsole } from './tools/console-logs';
 import { playModeControl } from './tools/preview-control';
 import { createCheckCompilation } from './tools/check-compilation';
 import { createExecuteScript } from './tools/execute-script';
@@ -80,6 +80,7 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('get-menu-items', 'List menu items of the editor', getMenuItems);
     reg.register('execute-menu-item', 'Execute a menu item by path', executeMenuItem);
     reg.register('get-logs', 'Get console logs from the editor', createGetLogs(logBuf));
+    reg.register('clear-console', 'Clear console logs', createClearConsole(logBuf));
     reg.register('play-mode-control', 'Start or stop editor play mode', playModeControl);
     reg.register('check-compilation', 'Run TypeScript compilation check', createCheckCompilation(projectPath));
     reg.register('execute-script', 'Execute JavaScript code in the preview context (play mode)', createExecuteScript(() => previewWebContents));

@@ -3,7 +3,7 @@ import { initSentry } from './core/base/sentry';
 initSentry();
 
 import { Command } from 'commander';
-import { BuildCommand, McpServerCommand, CommandRegistry, CreateCommand, MakeCommand, RunCommand, FocusWindowCommand, BridgeStatusCommand, ScreenshotCommand, GetMenuItemsCommand, ExecuteMenuItemCommand, GetLogsCommand, PlayModeCommand, CheckCompilationCommand, ExecuteScriptCommand } from './commands';
+import { BuildCommand, McpServerCommand, CommandRegistry, CreateCommand, MakeCommand, RunCommand, FocusWindowCommand, BridgeStatusCommand, ScreenshotCommand, GetMenuItemsCommand, ExecuteMenuItemCommand, GetLogsCommand, ClearConsoleCommand, PlayModeCommand, CheckCompilationCommand, ExecuteScriptCommand, LaunchEditorCommand, CloseEditorCommand } from './commands';
 import { config } from './display/config';
 
 const program = new Command();
@@ -33,9 +33,12 @@ commandRegistry.register(new ScreenshotCommand(program));
 commandRegistry.register(new GetMenuItemsCommand(program));
 commandRegistry.register(new ExecuteMenuItemCommand(program));
 commandRegistry.register(new GetLogsCommand(program));
+commandRegistry.register(new ClearConsoleCommand(program));
 commandRegistry.register(new PlayModeCommand(program));
 commandRegistry.register(new CheckCompilationCommand(program));
 commandRegistry.register(new ExecuteScriptCommand(program));
+commandRegistry.register(new LaunchEditorCommand(program));
+commandRegistry.register(new CloseEditorCommand(program));
 
 // 注册所有命令
 commandRegistry.registerAll();

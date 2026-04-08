@@ -1,34 +1,5 @@
 import { execSync } from 'child_process';
-
-const COCOS_CREATOR_PROCESS_NAME = 'CocosCreator';
-
-/**
- * Find the PID of the Cocos Creator process running a specific project
- * by inspecting command-line arguments.
- */
-function findPidByProjectPath(projectPath: string): number | null {
-    try {
-        const output = execSync(
-            `pgrep -f "${COCOS_CREATOR_PROCESS_NAME}.*--project"`,
-            { stdio: 'pipe', timeout: 3000 },
-        ).toString().trim();
-        const pids = output.split('\n').filter(Boolean);
-
-        for (const pidStr of pids) {
-            const pid = parseInt(pidStr, 10);
-            try {
-                const args = execSync(`ps -p ${pid} -o args=`, { stdio: 'pipe', timeout: 3000 }).toString();
-                const match = args.match(/--project\s+(\S+)/);
-                if (match) {
-                    const normalizedArg = match[1].replace(/\/+$/, '');
-                    const normalizedInput = projectPath.replace(/\/+$/, '');
-                    if (normalizedArg === normalizedInput) return pid;
-                }
-            } catch { /* skip */ }
-        }
-    } catch { /* no process found */ }
-    return null;
-}
+import { findCocosCreatorPid, COCOS_CREATOR_PROCESS_NAME } from './editor-process';
 
 function buildActivateByPidScript(pid: number): string {
     return `
@@ -66,7 +37,7 @@ export function focusWindow(projectPath?: string): FocusWindowResult {
     }
 
     if (projectPath) {
-        const pid = findPidByProjectPath(projectPath);
+        const pid = findCocosCreatorPid(projectPath);
         if (!pid) {
             return {
                 success: false,

@@ -68,6 +68,14 @@ export class LogBuffer {
         return this.totalCount;
     }
 
+    clear(): { clearedCount: number } {
+        const clearedCount = this.buffer.length;
+        this.buffer = [];
+        this.totalCount = 0;
+        this.nextId = 1;
+        return { clearedCount };
+    }
+
     private push(level: LogLevel, message: string, source: 'main' | 'renderer' | 'preview'): void {
         const entry: LogEntry = {
             id: this.nextId++,
@@ -147,6 +155,17 @@ export class LogBuffer {
         }
         this.rendererCleanups = [];
     }
+}
+
+export function createClearConsole(logBuffer: LogBuffer) {
+    return async (params: Record<string, unknown>) => {
+        const result = logBuffer.clear();
+        const addMessage = (params.addConfirmationMessage as boolean) || false;
+        if (addMessage) {
+            console.log('[cloop] Console cleared');
+        }
+        return { success: true, ...result };
+    };
 }
 
 export function createGetLogs(logBuffer: LogBuffer) {
