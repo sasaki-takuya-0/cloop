@@ -19,6 +19,9 @@ import { CheckCompilationCommand } from './check-compilation';
 import { ExecuteScriptCommand } from './execute-script';
 import { LaunchEditorCommand } from './launch-editor';
 import { CloseEditorCommand } from './close-editor';
+import { NodeCommand } from './node';
+import { AssetCommand } from './asset';
+import { SceneCommand } from './scene';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -38,11 +41,14 @@ export { CheckCompilationCommand } from './check-compilation';
 export { ExecuteScriptCommand } from './execute-script';
 export { LaunchEditorCommand } from './launch-editor';
 export { CloseEditorCommand } from './close-editor';
+export { NodeCommand } from './node';
+export { AssetCommand } from './asset';
+export { SceneCommand } from './scene';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand | NodeCommand | AssetCommand | SceneCommand;
 
 /**
  * 命令注册器

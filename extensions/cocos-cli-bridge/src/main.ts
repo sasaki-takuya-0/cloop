@@ -8,6 +8,11 @@ import { playModeControl } from './tools/preview-control';
 import { createCheckCompilation } from './tools/check-compilation';
 import { createExecuteScript } from './tools/execute-script';
 import { executeSceneScript } from './tools/execute-scene-script';
+import { sceneQueryNode } from './tools/scene-query-node';
+import { assetQueryInfo } from './tools/asset-query-info';
+import { sceneQueryCurrent, sceneOpen, sceneClose, sceneSave, sceneCreate, sceneReload } from './tools/scene-tools';
+import { assetQueryMeta, assetQueryUuid, assetQueryPath } from './tools/asset-tools';
+import { sceneCreateNodeByType, sceneCreateNodeByAsset, sceneUpdateNode, sceneDeleteNode } from './tools/scene-node-crud';
 
 declare const Editor: {
     App: { version: string };
@@ -85,6 +90,21 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('check-compilation', 'Run TypeScript compilation check', createCheckCompilation(projectPath));
     reg.register('execute-script', 'Execute JavaScript code in the preview context (play mode)', createExecuteScript(() => previewWebContents));
     reg.register('execute-scene-script', 'Execute JavaScript code in the scene context (edit mode)', executeSceneScript);
+    reg.register('scene-query-node', 'Query node details by path', sceneQueryNode);
+    reg.register('assets-query-asset-info', 'Query asset info by URL/UUID/path', assetQueryInfo);
+    reg.register('scene-query-current', 'Query current scene/prefab info', sceneQueryCurrent);
+    reg.register('scene-open', 'Open scene/prefab by URL or UUID', sceneOpen);
+    reg.register('scene-close', 'Close current scene/prefab', sceneClose);
+    reg.register('scene-save', 'Save current scene/prefab', sceneSave);
+    reg.register('scene-create', 'Create a new empty scene', sceneCreate);
+    reg.register('scene-reload', 'Reload current scene/prefab', sceneReload);
+    reg.register('assets-query-asset-meta', 'Query asset meta by URL/UUID/path', assetQueryMeta);
+    reg.register('assets-query-uuid', 'Query UUID by URL or path', assetQueryUuid);
+    reg.register('assets-query-path', 'Query file path by URL or UUID', assetQueryPath);
+    reg.register('scene-create-node-by-type', 'Create node by type', sceneCreateNodeByType);
+    reg.register('scene-create-node-by-asset', 'Create node from asset', sceneCreateNodeByAsset);
+    reg.register('scene-update-node', 'Update node properties', sceneUpdateNode);
+    reg.register('scene-delete-node', 'Delete node by path', sceneDeleteNode);
 }
 
 export async function load(): Promise<void> {
