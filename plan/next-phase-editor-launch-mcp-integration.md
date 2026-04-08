@@ -139,6 +139,7 @@ OS-level のエディタ起動/終了。ブリッジ不要、他と独立して�
 | `src/commands/index.ts` / `src/cli.ts` | 修正: コマンド登録 |
 | `src/commands/install-project-skills.ts` | 新規: target project へ skill 同期 |
 | `src/commands/install-project-extension.ts` | 新規: target project へ extension 配置 |
+| `src/commands/refresh-project-extension.ts` | 新規: extension build + copy の一発更新 |
 
 #### 検証
 

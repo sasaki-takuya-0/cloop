@@ -1,11 +1,11 @@
 ---
 name: cocos-install-project-extension
-description: "Install the cocos-cli-bridge extension into a target Cocos project. Use when you need to: (1) Link the local bridge extension into another project, (2) Copy the extension for a standalone project setup, (3) Replace an existing project-local bridge install."
+description: "Install the cocos-cli-bridge extension into a target Cocos project by copy. Use when you need to: (1) Copy the current bridge extension into another project, (2) Replace an existing project-local bridge install, (3) Convert an old symlink install into copied files."
 ---
 
 # cocos install-project-extension
 
-Install `cocos-cli-bridge` into a target Cocos project.
+Copy `cocos-cli-bridge` into a target Cocos project.
 
 ## Usage
 
@@ -19,20 +19,19 @@ cocos install-project-extension --project-path <path> [options]
 |-----------|------|---------|-------------|
 | `--project-path <path>` | string | **(required)** | Target Cocos project path |
 | `--source-path <path>` | string | cloop extension path | Source `cocos-cli-bridge` directory |
-| `--mode <mode>` | string | `symlink` | Install mode: `symlink` or `copy` |
-| `--force` | boolean | false | Replace existing target extension if it differs |
+| `--force` | boolean | false | Replace an existing target extension |
 | `--json` | boolean | false | Output result as JSON |
 
 ## Examples
 
 ```bash
 cocos install-project-extension --project-path /path/to/project
-cocos install-project-extension --project-path /path/to/project --mode copy
 cocos install-project-extension --project-path /path/to/project --force --json
 ```
 
 ## Notes
 
-- ローカル運用では `symlink` が基本
 - 配置先は `<project>/extensions/cocos-cli-bridge`
+- install は copy のみ
+- 既存 symlink がある project も `--force` で copy に置き換えられる
 - extension 更新後は target project の Cocos Editor 再起動が必要

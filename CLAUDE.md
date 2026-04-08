@@ -33,8 +33,8 @@ cd ../.. && npx tsc                          # CLIビルド
 
 - `cloop/extensions/cocos-cli-bridge` が source of truth
 - 実際に使う配置先は各 Cocos project 側の `extensions/cocos-cli-bridge`
-- ローカル運用では `node dist/cli.js install-project-extension --project-path <target-project>` の `symlink` 既定を使う
-- 配布用に実体コピーしたい時だけ `--mode copy`
+- `install-project-extension` は copy のみ
+- ローカル開発中の標準手順は `node dist/cli.js refresh-project-extension --project-path <target-project>`
 
 ### 動作確認手順
 

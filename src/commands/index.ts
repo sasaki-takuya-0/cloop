@@ -27,6 +27,7 @@ import { PrefabCommand } from './prefab';
 import { ConfigCommand } from './config';
 import { InstallProjectSkillsCommand } from './install-project-skills';
 import { InstallProjectExtensionCommand } from './install-project-extension';
+import { RefreshProjectExtensionCommand } from './refresh-project-extension';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -54,11 +55,12 @@ export { PrefabCommand } from './prefab';
 export { ConfigCommand } from './config';
 export { InstallProjectSkillsCommand } from './install-project-skills';
 export { InstallProjectExtensionCommand } from './install-project-extension';
+export { RefreshProjectExtensionCommand } from './refresh-project-extension';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand | NodeCommand | AssetCommand | SceneCommand | ComponentCommand | PrefabCommand | ConfigCommand | InstallProjectSkillsCommand | InstallProjectExtensionCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand | NodeCommand | AssetCommand | SceneCommand | ComponentCommand | PrefabCommand | ConfigCommand | InstallProjectSkillsCommand | InstallProjectExtensionCommand | RefreshProjectExtensionCommand;
 
 /**
  * 命令注册器
