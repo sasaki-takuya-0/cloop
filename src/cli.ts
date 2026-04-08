@@ -3,7 +3,7 @@ import { initSentry } from './core/base/sentry';
 initSentry();
 
 import { Command } from 'commander';
-import { BuildCommand, McpServerCommand, CommandRegistry, CreateCommand, MakeCommand, RunCommand, FocusWindowCommand, BridgeStatusCommand, ScreenshotCommand, GetMenuItemsCommand, ExecuteMenuItemCommand, GetLogsCommand, ClearConsoleCommand, PlayModeCommand, CheckCompilationCommand, ExecuteScriptCommand, LaunchEditorCommand, CloseEditorCommand, NodeCommand, AssetCommand, SceneCommand } from './commands';
+import { BuildCommand, McpServerCommand, CommandRegistry, CreateCommand, MakeCommand, RunCommand, FocusWindowCommand, BridgeStatusCommand, ScreenshotCommand, GetMenuItemsCommand, ExecuteMenuItemCommand, GetLogsCommand, ClearConsoleCommand, PlayModeCommand, CheckCompilationCommand, ExecuteScriptCommand, LaunchEditorCommand, CloseEditorCommand, NodeCommand, AssetCommand, SceneCommand, ComponentCommand, PrefabCommand, ConfigCommand, InstallProjectSkillsCommand, InstallProjectExtensionCommand } from './commands';
 import { config } from './display/config';
 
 const program = new Command();
@@ -42,6 +42,11 @@ commandRegistry.register(new CloseEditorCommand(program));
 commandRegistry.register(new NodeCommand(program));
 commandRegistry.register(new AssetCommand(program));
 commandRegistry.register(new SceneCommand(program));
+commandRegistry.register(new ComponentCommand(program));
+commandRegistry.register(new PrefabCommand(program));
+commandRegistry.register(new ConfigCommand(program));
+commandRegistry.register(new InstallProjectSkillsCommand(program));
+commandRegistry.register(new InstallProjectExtensionCommand(program));
 
 // 注册所有命令
 commandRegistry.registerAll();

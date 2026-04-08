@@ -27,12 +27,5 @@ export function resolvePort(projectPath: string): ResolvedPort {
         throw new Error('ブリッジサーバーが起動していません');
     }
 
-    // PID生存チェック
-    try {
-        process.kill(content.pid, 0);
-    } catch {
-        throw new Error('サーバーがクラッシュした可能性があります');
-    }
-
     return { port: content.port, pid: content.pid };
 }

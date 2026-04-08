@@ -10,9 +10,14 @@ import { createExecuteScript } from './tools/execute-script';
 import { executeSceneScript } from './tools/execute-scene-script';
 import { sceneQueryNode } from './tools/scene-query-node';
 import { assetQueryInfo } from './tools/asset-query-info';
-import { sceneQueryCurrent, sceneOpen, sceneClose, sceneSave, sceneCreate, sceneReload } from './tools/scene-tools';
+import { sceneQueryCurrent, sceneOpen, sceneClose, sceneSave, sceneDiscardCurrentChanges, sceneCreate, sceneReload } from './tools/scene-tools';
 import { assetQueryMeta, assetQueryUuid, assetQueryPath } from './tools/asset-tools';
 import { sceneCreateNodeByType, sceneCreateNodeByAsset, sceneUpdateNode, sceneDeleteNode } from './tools/scene-node-crud';
+import { sceneQueryComponent, sceneAddComponent, sceneRemoveComponent, sceneUpdateComponent, sceneListComponentTypes } from './tools/scene-component';
+import { sceneQueryPrefabInfo, sceneCreatePrefab, sceneApplyPrefab, sceneRevertPrefab, sceneUnpackPrefab } from './tools/scene-prefab';
+import { assetsCreate, assetsSave, assetsDelete, assetsRename, assetsMove, assetsImport, assetsReimport, assetsRefresh } from './tools/asset-crud';
+import { assetsQueryUrl, assetsQueryUserData, assetsUpdateUserData, assetsUpdateDefaultUserData } from './tools/asset-query-extra';
+import { configQuery } from './tools/config-query';
 
 declare const Editor: {
     App: { version: string };
@@ -96,6 +101,7 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('scene-open', 'Open scene/prefab by URL or UUID', sceneOpen);
     reg.register('scene-close', 'Close current scene/prefab', sceneClose);
     reg.register('scene-save', 'Save current scene/prefab', sceneSave);
+    reg.register('scene-discard-current-changes', 'Discard unsaved changes in the current scene/prefab', sceneDiscardCurrentChanges);
     reg.register('scene-create', 'Create a new empty scene', sceneCreate);
     reg.register('scene-reload', 'Reload current scene/prefab', sceneReload);
     reg.register('assets-query-asset-meta', 'Query asset meta by URL/UUID/path', assetQueryMeta);
@@ -105,6 +111,37 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('scene-create-node-by-asset', 'Create node from asset', sceneCreateNodeByAsset);
     reg.register('scene-update-node', 'Update node properties', sceneUpdateNode);
     reg.register('scene-delete-node', 'Delete node by path', sceneDeleteNode);
+
+    // Batch 6: Component operations
+    reg.register('scene-query-component', 'Query component details on a node', sceneQueryComponent);
+    reg.register('scene-add-component', 'Add a component to a node', sceneAddComponent);
+    reg.register('scene-remove-component', 'Remove a component from a node', sceneRemoveComponent);
+    reg.register('scene-update-component', 'Update component properties', sceneUpdateComponent);
+    reg.register('scene-list-component-types', 'List all available component types', sceneListComponentTypes);
+
+    // Batch 7: Prefab operations
+    reg.register('scene-query-prefab-info', 'Query prefab info for a node', sceneQueryPrefabInfo);
+    reg.register('scene-create-prefab', 'Create a prefab from a node', sceneCreatePrefab);
+    reg.register('scene-apply-prefab', 'Apply prefab changes', sceneApplyPrefab);
+    reg.register('scene-revert-prefab', 'Revert prefab instance to original', sceneRevertPrefab);
+    reg.register('scene-unpack-prefab', 'Unpack a prefab instance', sceneUnpackPrefab);
+
+    // Batch 8: Asset CRUD
+    reg.register('assets-create', 'Create a new asset', assetsCreate);
+    reg.register('assets-save', 'Save asset content', assetsSave);
+    reg.register('assets-delete', 'Delete an asset', assetsDelete);
+    reg.register('assets-rename', 'Rename an asset', assetsRename);
+    reg.register('assets-move', 'Move an asset', assetsMove);
+    reg.register('assets-import', 'Import an external file as asset', assetsImport);
+    reg.register('assets-reimport', 'Reimport an asset', assetsReimport);
+    reg.register('assets-refresh', 'Refresh asset database', assetsRefresh);
+
+    // Batch 9: Asset extras + Config
+    reg.register('assets-query-url', 'Query URL by UUID', assetsQueryUrl);
+    reg.register('assets-query-user-data', 'Query asset user data', assetsQueryUserData);
+    reg.register('assets-update-user-data', 'Update asset user data', assetsUpdateUserData);
+    reg.register('assets-update-default-user-data', 'Update default asset user data', assetsUpdateDefaultUserData);
+    reg.register('config-query', 'Query project configuration', configQuery);
 }
 
 export async function load(): Promise<void> {

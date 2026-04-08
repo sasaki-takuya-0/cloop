@@ -46,6 +46,29 @@ export async function sceneSave(_params: Record<string, unknown>): Promise<Scene
     return sceneRequest('save-scene');
 }
 
+export async function sceneDiscardCurrentChanges(_params: Record<string, unknown>): Promise<SceneResult> {
+    const startTime = Date.now();
+    try {
+        const current = await Editor.Message.request('scene', 'query-current-scene');
+        if (!current) {
+            return {
+                success: true,
+                data: { discarded: false, current: null, reason: 'No scene is currently open' },
+                durationMs: Date.now() - startTime,
+            };
+        }
+
+        await Editor.Message.request('scene', 'clear-scene-cache', current);
+        return {
+            success: true,
+            data: { discarded: true, current },
+            durationMs: Date.now() - startTime,
+        };
+    } catch (err: any) {
+        return { success: false, error: err.message || String(err), durationMs: Date.now() - startTime };
+    }
+}
+
 export async function sceneCreate(_params: Record<string, unknown>): Promise<SceneResult> {
     const startTime = Date.now();
     try {

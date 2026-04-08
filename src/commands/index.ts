@@ -22,6 +22,11 @@ import { CloseEditorCommand } from './close-editor';
 import { NodeCommand } from './node';
 import { AssetCommand } from './asset';
 import { SceneCommand } from './scene';
+import { ComponentCommand } from './component';
+import { PrefabCommand } from './prefab';
+import { ConfigCommand } from './config';
+import { InstallProjectSkillsCommand } from './install-project-skills';
+import { InstallProjectExtensionCommand } from './install-project-extension';
 
 export { BaseCommand, CommandUtils } from './base';
 export { BuildCommand } from './build';
@@ -44,11 +49,16 @@ export { CloseEditorCommand } from './close-editor';
 export { NodeCommand } from './node';
 export { AssetCommand } from './asset';
 export { SceneCommand } from './scene';
+export { ComponentCommand } from './component';
+export { PrefabCommand } from './prefab';
+export { ConfigCommand } from './config';
+export { InstallProjectSkillsCommand } from './install-project-skills';
+export { InstallProjectExtensionCommand } from './install-project-extension';
 
 /**
  * 所有命令类的类型
  */
-export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand | NodeCommand | AssetCommand | SceneCommand;
+export type CommandClass = BuildCommand | McpServerCommand | CreateCommand | MakeCommand | RunCommand | FocusWindowCommand | BridgeStatusCommand | ScreenshotCommand | GetMenuItemsCommand | ExecuteMenuItemCommand | GetLogsCommand | ClearConsoleCommand | PlayModeCommand | CheckCompilationCommand | ExecuteScriptCommand | LaunchEditorCommand | CloseEditorCommand | NodeCommand | AssetCommand | SceneCommand | ComponentCommand | PrefabCommand | ConfigCommand | InstallProjectSkillsCommand | InstallProjectExtensionCommand;
 
 /**
  * 命令注册器

@@ -1,45 +1,10 @@
+import { executeSceneMethod, SceneMethodResult } from './scene-method-helper';
+
 declare const Editor: {
     Message: {
         request(module: string, method: string, ...args: unknown[]): Promise<unknown>;
     };
 };
-
-interface SceneNodeCrudResult {
-    success: boolean;
-    result?: unknown;
-    error?: string;
-    durationMs: number;
-}
-
-async function executeSceneMethod(method: string, params: Record<string, unknown>): Promise<SceneNodeCrudResult> {
-    const paramsJson = JSON.stringify(params);
-    const startTime = Date.now();
-
-    try {
-        const raw = await Editor.Message.request('scene', 'execute-scene-script', {
-            name: 'cocos-cli-bridge',
-            method,
-            args: [paramsJson],
-        });
-
-        const durationMs = Date.now() - startTime;
-        const result = raw as { success: boolean; result?: unknown; error?: string };
-
-        return {
-            success: result.success,
-            result: result.result,
-            error: result.error,
-            durationMs,
-        };
-    } catch (err: any) {
-        const durationMs = Date.now() - startTime;
-        return {
-            success: false,
-            error: err.message || String(err),
-            durationMs,
-        };
-    }
-}
 
 async function executeSceneCode(code: string): Promise<{ success: boolean; result?: string; error?: string }> {
     const raw = await Editor.Message.request('scene', 'execute-scene-script', {
@@ -54,7 +19,7 @@ function sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-export async function sceneCreateNodeByType(params: Record<string, unknown>): Promise<SceneNodeCrudResult> {
+export async function sceneCreateNodeByType(params: Record<string, unknown>): Promise<SceneMethodResult> {
     const path = params.path as string | undefined;
     const name = params.name as string | undefined;
     const nodeType = params.nodeType as string | undefined;
@@ -62,7 +27,7 @@ export async function sceneCreateNodeByType(params: Record<string, unknown>): Pr
     return executeSceneMethod('createNodeByType', { path, name, nodeType, position });
 }
 
-export async function sceneCreateNodeByAsset(params: Record<string, unknown>): Promise<SceneNodeCrudResult> {
+export async function sceneCreateNodeByAsset(params: Record<string, unknown>): Promise<SceneMethodResult> {
     const path = params.path as string | undefined;
     const name = params.name as string | undefined;
     const assetUuid = params.assetUuid as string;
@@ -128,7 +93,7 @@ export async function sceneCreateNodeByAsset(params: Record<string, unknown>): P
     return { success: false, error: `Asset loading timed out after ${POLL_TIMEOUT}ms`, durationMs: Date.now() - startTime };
 }
 
-export async function sceneUpdateNode(params: Record<string, unknown>): Promise<SceneNodeCrudResult> {
+export async function sceneUpdateNode(params: Record<string, unknown>): Promise<SceneMethodResult> {
     const path = params.path as string;
     if (!path) throw new Error('Required parameter "path" is missing.');
     return executeSceneMethod('updateNode', {
@@ -142,7 +107,7 @@ export async function sceneUpdateNode(params: Record<string, unknown>): Promise<
     });
 }
 
-export async function sceneDeleteNode(params: Record<string, unknown>): Promise<SceneNodeCrudResult> {
+export async function sceneDeleteNode(params: Record<string, unknown>): Promise<SceneMethodResult> {
     const path = params.path as string;
     if (!path) throw new Error('Required parameter "path" is missing.');
     return executeSceneMethod('deleteNode', { path });
