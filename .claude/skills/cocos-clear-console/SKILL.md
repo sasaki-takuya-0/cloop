@@ -1,6 +1,6 @@
 ---
 name: cocos-clear-console
-description: "Clear console logs in the Cocos Creator editor. Use when you need to: (1) Clear console before running tests or compilation, (2) Start a fresh debugging session, (3) Remove noisy logs to isolate specific output."
+description: "Clear console logs in the Cocos Creator editor. Use when: clearing console before tests, starting fresh debugging session. Key options: --add-confirmation-message."
 ---
 
 # cocos clear-console
@@ -23,8 +23,8 @@ cocos clear-console --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required) |
-| `--json` | Output as JSON |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--json` | Output result as JSON |
 
 ## Examples
 
@@ -41,11 +41,16 @@ cocos clear-console --project-path /path/to/project --json
 
 ## Output
 
-Returns JSON with:
-- `success`: Whether the operation succeeded
-- `clearedCount`: Number of log entries that were cleared
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | boolean | 操作が成功したかどうか |
+| `clearedCount` | number | クリアされたログエントリ数 |
+
+## Related Commands
+
+- `cocos get-logs` — コンソールログを取得する
 
 ## Notes
 
-- This resets the log buffer, totalCount, and ID counter
-- Use `--add-confirmation-message` to leave a "[cloop] Console cleared" entry in the main process logs after clearing
+- ログバッファ、totalCount、IDカウンターがすべてリセットされる
+- `--add-confirmation-message` を付けると、クリア後にメインプロセスログへ "[cloop] Console cleared" エントリが追加される

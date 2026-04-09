@@ -1,6 +1,6 @@
 ---
 name: cocos-install-project-extension
-description: "Install the cocos-cli-bridge extension into a target Cocos project by copy. Use when you need to: (1) Copy the current bridge extension into another project, (2) Replace an existing project-local bridge install, (3) Convert an old symlink install into copied files."
+description: "Install the cocos-cli-bridge extension into a target Cocos project by copy. Use when: setting up the bridge extension in a new project. Key options: --force."
 ---
 
 # cocos install-project-extension
@@ -13,21 +13,40 @@ Copy `cocos-cli-bridge` into a target Cocos project.
 cocos install-project-extension --project-path <path> [options]
 ```
 
+## Global Options
+
+| Option | Description |
+|--------|-------------|
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. |
+| `--json` | Output result as JSON |
+
 ## Parameters
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `--project-path <path>` | string | **(required)** | Target Cocos project path |
-| `--source-path <path>` | string | cloop extension path | Source `cocos-cli-bridge` directory |
-| `--force` | boolean | false | Replace an existing target extension |
-| `--json` | boolean | false | Output result as JSON |
+| Option | Description |
+|--------|-------------|
+| `--source-path <path>` | Source `cocos-cli-bridge` directory (default: cloop extension path) |
+| `--force` | Replace an existing target extension |
 
 ## Examples
 
 ```bash
 cocos install-project-extension --project-path /path/to/project
+cocos install-project-extension --project-path /path/to/project --force
 cocos install-project-extension --project-path /path/to/project --force --json
 ```
+
+## Output
+
+Returns JSON with:
+- `success` (boolean): Whether the operation succeeded
+- `sourceDir` (string): Source extension directory path
+- `targetDir` (string): Target extension directory path
+- `changed` (boolean): Whether files were actually written
+- `message` (string): Human-readable result description
+
+## Related Commands
+
+- `cocos refresh-project-extension` -- ビルド + コピーを一括実行
 
 ## Notes
 

@@ -1,6 +1,6 @@
 ---
 name: cocos-close-editor
-description: "Close Cocos Creator editor for a project. Use when you need to: (1) Gracefully shut down the editor, (2) Force kill a stuck editor process, (3) Stop the editor before relaunching with different settings."
+description: "Close Cocos Creator editor for a project. Use when: shutting down the editor, restarting after extension changes. Key options: --force, --skip-discard."
 ---
 
 # cocos close-editor
@@ -13,14 +13,19 @@ Close (terminate) the Cocos Creator editor process for a specific project.
 cocos close-editor --project-path <path> [options]
 ```
 
-## Parameters
+## Global Options
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `--project-path <path>` | string | **(required)** | Path to the Cocos project |
-| `--force` | boolean | false | Force kill the editor process (SIGKILL instead of SIGTERM) |
-| `--skip-discard` | boolean | false | Skip discarding current unsaved scene changes before closing |
-| `--json` | boolean | false | Output result as JSON |
+| Option | Description |
+|--------|-------------|
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. |
+| `--json` | Output result as JSON |
+
+## Additional Options
+
+| Option | Description |
+|--------|-------------|
+| `--force` | Force kill the editor process (SIGKILL instead of SIGTERM). Pre-close cleanup もスキップする |
+| `--skip-discard` | Skip discarding current unsaved scene changes before closing |
 
 ## Examples
 
@@ -31,7 +36,7 @@ cocos close-editor --project-path /path/to/project
 # Force kill the editor
 cocos close-editor --project-path /path/to/project --force
 
-# Skip pre-close discard if you intentionally want the native save prompt risk
+# Skip pre-close discard
 cocos close-editor --project-path /path/to/project --skip-discard
 
 # JSON output
@@ -40,13 +45,19 @@ cocos close-editor --project-path /path/to/project --json
 
 ## Output
 
-Reports whether the editor was closed successfully. JSON output includes `success`, `message`, and `preCloseCleanup`.
+Returns JSON with:
+- `success` (boolean): Whether the editor was closed successfully
+- `message` (string): Status description
+- `preCloseCleanup` (object): Pre-close cleanup result (`attempted`, `success`, `mode`, `message`)
+
+## Related Commands
+
+- `cocos launch-editor` -- エディタの起動
 
 ## Notes
 
-- By default this command asks the bridge to discard current unsaved scene/prefab changes before sending SIGTERM
-- Default behavior sends SIGTERM for graceful shutdown
-- `--force` skips pre-close cleanup and sends SIGKILL
-- `--skip-discard` keeps the old behavior and may trigger the native save prompt
-- Use `--force` to send SIGKILL if the editor is unresponsive
-- macOS only
+- デフォルトでは bridge 経由で現在の未保存シーン変更を破棄してから SIGTERM を送信する
+- `--force` を指定すると pre-close cleanup をスキップして SIGKILL を送信する
+- `--skip-discard` を指定するとシーン破棄をスキップする（ネイティブ保存ダイアログが出るリスクあり）
+- pre-close cleanup が失敗した場合、エディタは閉じられない（`--skip-discard` または `--force` で回避可能）
+- macOS のみ対応

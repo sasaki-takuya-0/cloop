@@ -1,6 +1,6 @@
 ---
 name: cocos-execute-menu-item
-description: "Execute a menu item in the Cocos Creator editor by path. Use when you need to: (1) Trigger editor menu commands programmatically, (2) Automate editor actions like save or build, (3) Execute custom extension menu items."
+description: "Execute a menu item in the Cocos Creator editor by path. Use when: triggering editor menu commands, automating menu actions. Key options: --menu-item-path (required)."
 ---
 
 # cocos execute-menu-item
@@ -23,8 +23,8 @@ cocos execute-menu-item --project-path <path> --menu-item-path <menuPath> [optio
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required) |
-| `--json` | Output as JSON |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--json` | Output result as JSON |
 
 ## Examples
 
@@ -41,12 +41,18 @@ cocos execute-menu-item --project-path /path/to/project --menu-item-path "File/S
 
 ## Output
 
-Returns JSON with:
-- `success`: Whether the menu item was executed
-- `menuItemPath`: The path of the executed menu item
-- `label`: Display label of the menu item
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | boolean | メニュー項目が実行されたかどうか |
+| `menuItemPath` | string | 実行されたメニュー項目のパス |
+| `label` | string | メニュー項目の表示ラベル |
+
+## Related Commands
+
+- `cocos get-menu-items` — 利用可能なメニューパスを検索・一覧する
 
 ## Notes
 
-- Use `cocos get-menu-items` to discover available menu item paths
-- The menu item must exist and be enabled for execution to succeed
+- メニュー項目が存在し、かつ有効（enabled）でないと実行は失敗する
+- パスは `cocos get-menu-items` で取得できる `path` フィールドの値をそのまま使う
+- タイムアウトは10秒

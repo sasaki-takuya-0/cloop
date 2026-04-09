@@ -1,6 +1,6 @@
 ---
 name: cocos-focus-window
-description: "Bring Cocos Creator editor window to front. Use when you need to: (1) Focus the editor before capturing a screenshot, (2) Bring the editor window to foreground, (3) Activate a specific Cocos project window."
+description: "Bring Cocos Creator editor window to front. Use when: focusing editor before screenshots, bringing editor to foreground. Key options: --project-path."
 ---
 
 # cocos focus-window
@@ -17,7 +17,7 @@ cocos focus-window [options]
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `--project-path <path>` | string | - | Filter by project path (matches window title) |
+| `--project-path <path>` | string | - | Filter by project path (matches window title). Optional. |
 
 ## Examples
 
@@ -31,10 +31,18 @@ cocos focus-window --project-path /path/to/project
 
 ## Output
 
-Prints a success or failure message indicating whether the window was brought to front.
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | boolean | ウィンドウを前面に持ってこれたかどうか |
+| `message` | string | 結果メッセージ |
+
+## Related Commands
+
+- `cocos screenshot` — エディタウィンドウのスクリーンショットを撮影する
 
 ## Notes
 
-- This command does not use the bridge; it works at the OS level
-- On macOS, uses AppleScript to activate the window
-- `--project-path` is optional — filters by matching the window title
+- ブリッジを使わず OS レベルで動作する（macOS では AppleScript を使用）
+- 現在 macOS のみサポート
+- `--project-path` は省略可能。省略時は最初に見つかった Cocos Creator ウィンドウをフォーカスする
+- `--project-path` 指定時はプロセスの PID を特定してからフォーカスする

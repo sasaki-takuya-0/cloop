@@ -1,6 +1,6 @@
 ---
 name: cocos-get-menu-items
-description: "List menu items in the Cocos Creator editor. Use when you need to: (1) Discover available menu commands, (2) Find a specific menu item path before executing it, (3) Search menu items by text."
+description: "List menu items in the Cocos Creator editor. Use when: discovering available menu commands, finding menu paths for automation. Key options: --filter-text."
 ---
 
 # cocos get-menu-items
@@ -23,8 +23,8 @@ cocos get-menu-items --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required) |
-| `--json` | Output as JSON |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--json` | Output result as JSON |
 
 ## Examples
 
@@ -41,11 +41,20 @@ cocos get-menu-items --project-path /path/to/project --json
 
 ## Output
 
-Returns JSON with:
-- `items`: Array of menu item objects, each with `path`, `enabled`, `visible`, `type`
-- `totalCount`: Total number of menu items
+| Field | Type | Description |
+|-------|------|-------------|
+| `items` | MenuItem[] | メニュー項目の配列 |
+| `items[].path` | string | メニューパス（例: `"File/Save Scene"`） |
+| `items[].enabled` | boolean | メニュー項目が有効かどうか |
+| `items[].visible` | boolean | メニュー項目が可視かどうか |
+| `items[].type` | string | メニュー項目の種類 |
+| `totalCount` | number | メニュー項目の総数 |
+
+## Related Commands
+
+- `cocos execute-menu-item` — 取得したメニューパスを使ってメニュー項目を実行する
 
 ## Notes
 
-- Use this to discover available menu commands before calling `cocos execute-menu-item`
-- The `path` field is used as the argument for `cocos execute-menu-item --menu-item-path`
+- `path` フィールドの値をそのまま `cocos execute-menu-item --menu-item-path` に渡せる
+- `--filter-text` は大文字小文字を区別しない部分一致検索

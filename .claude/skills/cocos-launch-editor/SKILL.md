@@ -1,6 +1,6 @@
 ---
 name: cocos-launch-editor
-description: "Launch Cocos Creator editor for a project. Use when you need to: (1) Open a Cocos project in the editor, (2) Start Cocos Creator with a specific project path, (3) Ensure the editor is running before performing editor operations."
+description: "Launch Cocos Creator editor for a project. Use when: opening a project in the editor, starting the editor after extension changes. Key options: --editor-path."
 ---
 
 # cocos launch-editor
@@ -13,13 +13,18 @@ Launch Cocos Creator editor for a specific project. If the editor is already run
 cocos launch-editor --project-path <path> [options]
 ```
 
-## Parameters
+## Global Options
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `--project-path <path>` | string | **(required)** | Path to the Cocos project |
-| `--editor-path <path>` | string | auto-detected | Path to CocosCreator.app |
-| `--json` | boolean | false | Output result as JSON |
+| Option | Description |
+|--------|-------------|
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. |
+| `--json` | Output result as JSON |
+
+## Additional Options
+
+| Option | Description |
+|--------|-------------|
+| `--editor-path <path>` | Path to CocosCreator.app. Auto-detected from `package.json` の `creator.version` if omitted (e.g. `/Applications/Cocos/Creator/3.8.6/CocosCreator.app`) |
 
 ## Examples
 
@@ -36,11 +41,20 @@ cocos launch-editor --project-path /path/to/project --json
 
 ## Output
 
-Reports whether the editor was launched or was already running. JSON output includes `success`, `message`, and optional `pid`.
+Returns JSON with:
+- `success` (boolean): Whether the editor was launched or was already running
+- `message` (string): Status description
+- `pid` (number | undefined): Editor process ID (present when the process is detected)
+
+## Related Commands
+
+- `cocos close-editor` -- エディタの終了
+- `cocos bridge-status` -- ブリッジ接続の確認（エディタ起動後に使用）
 
 ## Notes
 
-- This command does not use the bridge; it works at the OS level
-- Editor path is auto-detected from `package.json` → `creator.version`
-- If the editor is already running for the project, it focuses the window instead
-- macOS only
+- bridge を使わない OS レベルのコマンド。エディタが起動していなくても実行できる
+- エディタバージョンは `package.json` の `creator.version` から `/Applications/Cocos/Creator/<version>/CocosCreator.app` を自動解決する
+- 既にエディタが起動している場合は、ウィンドウをフォーカスして成功を返す
+- macOS のみ対応
+- 起動後、bridge が使えるようになるまで 15〜18 秒程度かかる

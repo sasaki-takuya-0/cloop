@@ -1,6 +1,6 @@
 ---
 name: cocos-get-logs
-description: "Retrieve console logs from Cocos Creator editor with filtering and search. Use when you need to: (1) Check for errors or warnings after compilation or play mode, (2) Debug issues by searching log messages, (3) Investigate failures by filtering log source and level."
+description: "Retrieve console logs from Cocos Creator editor with filtering and search. Use when: checking logs, debugging errors, investigating failures. Key options: --log-level (debug/log/info/warn/error), --max-count, --search-text, --source (preview/renderer/main/all)."
 ---
 
 # cocos get-logs
@@ -27,8 +27,8 @@ cocos get-logs --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required) |
-| `--json` | Output as JSON |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--json` | Output result as JSON |
 
 ## Examples
 
@@ -51,19 +51,35 @@ cocos get-logs --project-path /path/to/project --json
 
 ## Output
 
-Returns JSON with:
-- `totalCount`: Total number of log entries received since start
-- `bufferedCount`: Number of entries currently in buffer
-- `displayedCount`: Number of entries returned (after filtering)
-- `logLevel`: Applied log level filter
-- `maxCount`: Applied max count limit
-- `searchText`: Applied search text
-- `logs`: Array of log entries, each with `id`, `timestamp`, `level`, `message`, `source`
+| Field | Type | Description |
+|-------|------|-------------|
+| `totalCount` | number | 起動以降に受信したログ総数 |
+| `bufferedCount` | number | バッファ内のエントリ数 |
+| `displayedCount` | number | フィルタ後に返されたエントリ数 |
+| `logLevel` | string | 適用されたログレベルフィルタ |
+| `maxCount` | number | 適用された最大件数制限 |
+| `searchText` | string | 適用された検索テキスト |
+| `logs` | LogEntry[] | ログエントリの配列 |
+
+### LogEntry
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | number | エントリの連番 ID |
+| `timestamp` | string | ISO 8601 タイムスタンプ |
+| `level` | string | ログレベル（`debug`, `log`, `info`, `warn`, `error`） |
+| `message` | string | ログメッセージ本文 |
+| `source` | string | ログソース（`main`, `renderer`, `preview`） |
+
+## Cross-references
+
+- `cocos clear-console` — ログバッファをリセットする
 
 ## Notes
 
-- Source `preview` captures logs from the game preview (webContents)
-- Source `renderer` captures logs from the editor renderer process
-- Source `main` captures logs from the editor main process (console.log in extensions)
-- Logs are buffered in memory (max 1000 entries); oldest entries are dropped when full
-- Use `cocos clear-console` to reset the buffer
+- `preview` ソースはゲームプレビュー（webContents）のログをキャプチャする
+- `renderer` ソースはエディタ renderer プロセスのログをキャプチャする
+- `main` ソースはエディタ main プロセスのログをキャプチャする（拡張の console.log 等）
+- ログはメモリ内バッファに保持される（最大1000件）。バッファが満杯になると古いエントリから破棄される
+- `cocos clear-console` でバッファをリセットできる
+- `--log-level` は最小レベルの指定。`warn` を指定すると `warn` と `error` が返る

@@ -1,6 +1,6 @@
 ---
 name: cocos-check-compilation
-description: "Run TypeScript compilation check on the Cocos Creator project. Use when you need to: (1) Verify code compiles after TypeScript edits, (2) Check for compile errors before testing, (3) Get diagnostic details for compilation failures."
+description: "Run TypeScript compilation check on the Cocos Creator project. Use when: verifying code compiles after edits, checking for type errors."
 ---
 
 # cocos check-compilation
@@ -21,8 +21,8 @@ No additional parameters — only global options.
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required) |
-| `--json` | Output as JSON |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--json` | Output result as JSON |
 
 ## Examples
 
@@ -36,15 +36,26 @@ cocos check-compilation --project-path /path/to/project --json
 
 ## Output
 
-Returns JSON with:
-- `success`: Whether compilation passed without errors
-- `errorCount`: Number of compilation errors
-- `warningCount`: Number of compilation warnings
-- `diagnostics`: Array of diagnostic entries, each with `file`, `line`, `column`, `code`, `message`, `severity`
-- `durationMs`: Compilation duration in milliseconds
+| Field | Type | Description |
+|-------|------|-------------|
+| `success` | boolean | コンパイルがエラーなしで通ったかどうか |
+| `errorCount` | number | コンパイルエラー数 |
+| `warningCount` | number | コンパイル警告数 |
+| `diagnostics` | Diagnostic[] | 診断エントリの配列 |
+| `diagnostics[].file` | string | ファイルパス |
+| `diagnostics[].line` | number | 行番号 |
+| `diagnostics[].column` | number | 列番号 |
+| `diagnostics[].code` | string | エラーコード |
+| `diagnostics[].message` | string | エラーメッセージ |
+| `diagnostics[].severity` | string | `"error"` または `"warning"` |
+| `durationMs` | number | コンパイル所要時間（ミリ秒） |
+
+## Related Commands
+
+- `cocos get-logs` — コンパイル後のランタイムエラーをコンソールログで確認する
 
 ## Notes
 
-- This runs the TypeScript compiler (`tsc`) on the project
-- Exit code is 1 if compilation fails
-- Timeout is 60 seconds
+- TypeScriptコンパイラ（`tsc`）をプロジェクトに対して実行する
+- コンパイル失敗時は終了コード1を返す
+- タイムアウトは60秒
