@@ -17,12 +17,14 @@ export class ScreenshotCommand extends BaseCommand {
             .command('screenshot')
             .description('Capture a screenshot of the Cocos Creator editor window')
             .requiredOption('--project-path <path>', 'Path to the Cocos project')
-            .option('--window-name <name>', 'Filter window by title (partial match, case-insensitive)')
+            .option('--mode <mode>', 'Capture mode: scene (default), game, editor', 'scene')
+            .option('--window-name <name>', 'Filter window by title (editor mode only, partial match)')
             .option('--resolution-scale <scale>', 'Scale factor for resolution (0-1)', parseFloat)
             .option('--output-directory <path>', 'Directory to save the screenshot')
             .option('--json', 'Output result as JSON')
             .action(async (options: {
                 projectPath: string;
+                mode?: string;
                 windowName?: string;
                 resolutionScale?: number;
                 outputDirectory?: string;
@@ -32,8 +34,14 @@ export class ScreenshotCommand extends BaseCommand {
                     const projectPath = this.validateProjectPath(options.projectPath);
                     const { port } = resolvePort(projectPath);
 
-                    const params: Record<string, unknown> = {};
-                    if (options.windowName) params.windowName = options.windowName;
+                    const mode = options.mode!;
+                    if (!['scene', 'game', 'editor'].includes(mode)) {
+                        console.error(chalk.red(`✗ Invalid mode "${mode}". Must be: scene, game, editor`));
+                        process.exit(1);
+                    }
+
+                    const params: Record<string, unknown> = { mode };
+                    if (mode === 'editor' && options.windowName) params.windowName = options.windowName;
                     if (options.resolutionScale !== undefined) params.resolutionScale = options.resolutionScale;
                     if (options.outputDirectory) params.outputDirectory = options.outputDirectory;
 
