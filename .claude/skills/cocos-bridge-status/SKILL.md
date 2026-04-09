@@ -18,7 +18,6 @@ cocos bridge-status --project-path <path> [options]
 | Option | Description |
 |--------|-------------|
 | `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
-| `--json` | Output result as JSON |
 
 ## Additional Options
 

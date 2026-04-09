@@ -134,7 +134,7 @@ cocos asset rename --project-path <path> --source <url> --new-name <name>
 | Option | Description |
 |--------|-------------|
 | `--source <url>` | Source asset URL (required) |
-| `--new-name <name>` | New name (required) |
+| `--new-name <name>` | New name (required, e.g. `new-file.ts`). CLI が内部でソースURLのディレクトリと結合してフルURLを構築する。 |
 
 ### Subcommand: move
 

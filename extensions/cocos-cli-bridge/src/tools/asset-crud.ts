@@ -57,7 +57,10 @@ export async function assetsRename(params: Record<string, unknown>): Promise<Ass
     if (!sourceUrl || typeof sourceUrl !== 'string') throw new Error('Required parameter "sourceUrl" is missing or not a string.');
     const newName = params.newName as string;
     if (!newName || typeof newName !== 'string') throw new Error('Required parameter "newName" is missing or not a string.');
-    return assetDbMutate('rename-asset', sourceUrl, newName);
+    // rename-asset expects (sourceUrl, targetUrl) — both must be full db:// URLs
+    const lastSlash = sourceUrl.lastIndexOf('/');
+    const targetUrl = sourceUrl.substring(0, lastSlash + 1) + newName;
+    return assetDbMutate('rename-asset', sourceUrl, targetUrl);
 }
 
 export async function assetsMove(params: Record<string, unknown>): Promise<AssetCrudResult> {
