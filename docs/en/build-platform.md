@@ -1,6 +1,6 @@
-# Cocos CLI Build Platform Adapter Development Guide
+# Cloop CLI Build Platform Adapter Development Guide
 
-Cocos CLI supports extending build platforms through plugin packages. Developers can create custom platform adapter packages and place them in the `packages/platforms` directory, where the CLI will automatically scan and load them.
+Cloop CLI supports extending build platforms through plugin packages. Developers can create custom platform adapter packages and place them in the `packages/platforms` directory, where the CLI will automatically scan and load them.
 
 ## 1. Basic Structure
 

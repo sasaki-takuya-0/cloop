@@ -1,6 +1,6 @@
 # 🚀 Quick Start Guide
 
-This guide will help you get started with Cocos CLI, from installation to basic usage.
+This guide will help you get started with Cloop CLI, from installation to basic usage.
 
 ## 🛠️ Installation
 
@@ -14,7 +14,7 @@ This guide will help you get started with Cocos CLI, from installation to basic 
 ```bash
 # Clone repository
 git clone <repository-url>
-cd cocos-cli
+cd cloop
 
 # Install dependencies
 npm run init
@@ -32,8 +32,8 @@ npm link
 
 ```bash
 # Check if command is available
-cocos --help
-cocos --version
+cloop --help
+cloop --version
 ```
 
 ## 📚 Basic Usage
@@ -42,20 +42,20 @@ cocos --version
 
 ```bash
 # Create new Cocos project
-cocos create --project ./my-game
+cloop create --project ./my-game
 
 # Specify project type (default: 3d)
-cocos create --project ./my-game --type 2d
+cloop create --project ./my-game --type 2d
 ```
 
 ### ⚡ Build Project
 
 ```bash
 # Build to Web Mobile platform
-cocos build --project ./my-game --platform web-mobile
+cloop build --project ./my-game --platform web-mobile
 
 # Debug mode build
-cocos build --project ./my-game --platform web-mobile --debug
+cloop build --project ./my-game --platform web-mobile --debug
 ```
 
 ## 🎨 Interactive Wizard
@@ -64,7 +64,7 @@ Use the interactive wizard to easily complete various operations:
 
 ```bash
 # Start wizard
-cocos wizard
+cloop wizard
 ```
 
 The wizard will guide you through:
@@ -79,7 +79,7 @@ Start MCP server to support AI tool integration:
 
 ```bash
 # Start MCP server
-cocos start-mcp-server --project ./my-game --port 9527
+cloop start-mcp-server --project ./my-game --port 9527
 ```
 
 ## ⚙️ Common Options
@@ -89,7 +89,7 @@ cocos start-mcp-server --project ./my-game --port 9527
 Use in CI environments or automated scripts:
 
 ```bash
-cocos --no-interactive build --project ./my-game
+cloop --no-interactive build --project ./my-game
 ```
 
 ### 🐛 Debug Mode
@@ -97,7 +97,7 @@ cocos --no-interactive build --project ./my-game
 Get detailed execution information:
 
 ```bash
-cocos --debug build --project ./my-game
+cloop --debug build --project ./my-game
 ```
 
 ## 🔧 Troubleshooting
@@ -109,7 +109,7 @@ cocos --debug build --project ./my-game
 npm list -g --depth=0
 
 # Re-link
-npm unlink -g cocos-cli
+npm unlink -g cloop
 npm link
 ```
 
@@ -137,9 +137,9 @@ npm run build
 
 ```bash
 # Display help information
-cocos --help
+cloop --help
 
 # Display help for specific command
-cocos build --help
-cocos create --help
+cloop build --help
+cloop create --help
 ```

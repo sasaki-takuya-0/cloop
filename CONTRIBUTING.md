@@ -8,7 +8,7 @@
 
 ## English
 
-Thank you for your interest in contributing to cocos-cli! This guide will help you get started with development, testing, and submitting changes.
+Thank you for your interest in contributing to cloop! This guide will help you get started with development, testing, and submitting changes.
 
 ### 📋 Table of Contents
 
@@ -33,8 +33,8 @@ Before you begin, ensure you have:
 1. **Fork and Clone**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cocos-cli.git
-cd cocos-cli
+git clone https://github.com/YOUR_USERNAME/cloop.git
+cd cloop
 ```
 
 2. **Install Dependencies**
@@ -328,7 +328,7 @@ test: add E2E tests for builder API
 
 ## 中文
 
-感谢您对 cocos-cli 项目的关注！本指南将帮助您开始开发、测试和提交代码变更。
+感谢您对 cloop 项目的关注！本指南将帮助您开始开发、测试和提交代码变更。
 
 ### 📋 目录
 
@@ -353,8 +353,8 @@ test: add E2E tests for builder API
 1. **Fork 并克隆仓库**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/cocos-cli.git
-cd cocos-cli
+git clone https://github.com/YOUR_USERNAME/cloop.git
+cd cloop
 ```
 
 2. **安装依赖**

@@ -1,10 +1,10 @@
 ## cloop プロジェクト固有ルール
 
-### 拡張(cocos-cli-bridge)のリロード手順
+### 拡張(cloop-bridge)のリロード手順
 
-`extensions/cocos-cli-bridge/src/` 配下のコードを変更した場合、エディタの再起動が必要:
+`extensions/cloop-bridge/src/` 配下のコードを変更した場合、エディタの再起動が必要:
 
-1. `cd extensions/cocos-cli-bridge && npx tsc` で拡張をビルド
+1. `cd extensions/cloop-bridge && npx tsc` で拡張をビルド
 2. `node dist/cli.js close-editor --project-path <path>` でエディタを閉じる
 3. `node dist/cli.js launch-editor --project-path <path>` でエディタを再起動
 4. ブリッジ接続を待ってから動作確認（起動後15秒程度）
@@ -16,7 +16,7 @@
 拡張とCLI両方のビルドが必要:
 
 ```bash
-cd extensions/cocos-cli-bridge && npx tsc   # 拡張ビルド
+cd extensions/cloop-bridge && npx tsc   # 拡張ビルド
 cd ../.. && npx tsc                          # CLIビルド
 ```
 
@@ -24,15 +24,15 @@ cd ../.. && npx tsc                          # CLIビルド
 
 ### Skill 配置
 
-- `cloop/.claude/skills/cocos-*` は skill のテンプレ置き場
+- `cloop/.claude/skills/cloop-*` は skill のテンプレ置き場
 - 実際に使う配置先は各 Cocos project 側の `.claude/skills/`
 - 配置は `node dist/cli.js install-project-skills --project-path <target-project>` で同期する
-- `--clean` を付けると target project 側の既存 `cocos-*` skill を消してから入れ直す
+- `--clean` を付けると target project 側の既存 `cloop-*` skill を消してから入れ直す
 
 ### Extension 配置
 
-- `cloop/extensions/cocos-cli-bridge` が source of truth
-- 実際に使う配置先は各 Cocos project 側の `extensions/cocos-cli-bridge`
+- `cloop/extensions/cloop-bridge` が source of truth
+- 実際に使う配置先は各 Cocos project 側の `extensions/cloop-bridge`
 - `install-project-extension` は copy のみ
 - ローカル開発中の標準手順は `node dist/cli.js refresh-project-extension --project-path <target-project>`
 
@@ -42,7 +42,7 @@ cd ../.. && npx tsc                          # CLIビルド
 
 ```bash
 # 1. ビルド
-cd extensions/cocos-cli-bridge && npx tsc
+cd extensions/cloop-bridge && npx tsc
 cd ../.. && npx tsc
 
 # 2. エディタ再起動（拡張コード変更時のみ）
@@ -60,7 +60,7 @@ node dist/cli.js <command> <subcommand> --project-path /Users/s32385/CocosP/hype
 
 ```bash
 # 1. ビルド（拡張+CLI）
-cd extensions/cocos-cli-bridge && npx tsc
+cd extensions/cloop-bridge && npx tsc
 cd ../.. && npx tsc
 
 # 2. エディタ再起動
@@ -158,9 +158,9 @@ node dist/cli.js <command> <subcommand> --project-path /Users/s32385/CocosP/hype
 ### CLIコマンド追加の定型パターン
 
 新しいコマンドグループ追加時の変更ファイル一覧:
-1. `extensions/cocos-cli-bridge/src/tools/<tool>.ts` — ツールハンドラ（新規）
-2. `extensions/cocos-cli-bridge/src/scene.ts` — scene.tsメソッド（パターンAの場合のみ）
-3. `extensions/cocos-cli-bridge/src/main.ts` — ツール登録
+1. `extensions/cloop-bridge/src/tools/<tool>.ts` — ツールハンドラ（新規）
+2. `extensions/cloop-bridge/src/scene.ts` — scene.tsメソッド（パターンAの場合のみ）
+3. `extensions/cloop-bridge/src/main.ts` — ツール登録
 4. `src/commands/<command>.ts` — CLIコマンドクラス（新規）
 5. `src/commands/index.ts` — import/export/CommandClass型に追加
 6. `src/cli.ts` — コマンド登録

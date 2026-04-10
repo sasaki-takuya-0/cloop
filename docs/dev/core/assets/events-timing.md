@@ -46,7 +46,7 @@ sequenceDiagram
 ## 核心监听回调说明
 
 ### 1. 进度监听：`onProgress`
-- **注册方式**：`import { Assets } from 'cocos-cli'; Assets.onProgress((current, total, url, state) => { ... });`
+- **注册方式**：`import { Assets } from 'cloop'; Assets.onProgress((current, total, url, state) => { ... });`
 - **触发时机**：仅在**启动阶段**触发。当底层资源数据库在进行资源扫描和冷导入时，会不断抛出进度信息。
 - **注意事项**：
   - 一旦触发过一次 `ready` 事件（即启动阶段结束），**将不再会有新的进度消息**，除非系统被重新启动。
@@ -54,14 +54,14 @@ sequenceDiagram
   - 由于进度消息可能非常密集，建议在 UI 层面进行适当的节流（throttle）渲染。
 
 ### 2. 单数据库就绪监听：`onDBReady`
-- **注册方式**：`import { Assets } from 'cocos-cli'; Assets.onDBReady((dbInfo) => { ... });`
+- **注册方式**：`import { Assets } from 'cloop'; Assets.onDBReady((dbInfo) => { ... });`
 - **触发时机**：当某个独立的资源数据库（例如 `assets` 或 `internal`）单独启动完成并准备就绪时触发。
 - **注意事项**：
   - 这个事件可能会被触发多次（如果项目存在多个子数据库）。
   - 主要用于需要做更精细化并行控制的上层逻辑，通常情况下普通的业务逻辑不需要关心此事件，直接监听 `onReady` 即可。
 
 ### 3. 全局就绪监听：`onReady`
-- **注册方式**：`import { Assets } from 'cocos-cli'; Assets.onReady(() => { ... });`
+- **注册方式**：`import { Assets } from 'cloop'; Assets.onReady(() => { ... });`
 - **触发时机**：**启动阶段**结束时触发，代表**所有**注册的资源数据库都已经完全导入并初始化完成。
 - **注意事项**：
   - 收到此事件后，表示所有的资源查询、操作 API 都可以安全调用，并且之后发生的资源变化将通过 `onAssetChanged` 等事件通知。
@@ -78,7 +78,7 @@ sequenceDiagram
 ## 最佳实践示例
 
 ```typescript
-import { Assets } from 'cocos-cli';
+import { Assets } from 'cloop';
 
 // 1. 初始化资源数据库（配置和管理器初始化）
 await Assets.init();

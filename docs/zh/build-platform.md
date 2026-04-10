@@ -1,6 +1,6 @@
-# Cocos CLI 构建平台适配包开发指南
+# Cloop CLI 构建平台适配包开发指南
 
-Cocos CLI 支持通过插件包的形式扩展构建平台。开发者可以开发自定义的平台适配包，将其放置在 `packages/platforms` 目录下，CLI 会自动扫描并加载。
+Cloop CLI 支持通过插件包的形式扩展构建平台。开发者可以开发自定义的平台适配包，将其放置在 `packages/platforms` 目录下，CLI 会自动扫描并加载。
 
 ## 1. 基础结构
 

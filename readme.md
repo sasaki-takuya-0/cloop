@@ -1,4 +1,4 @@
-# 🎮 COCOS CLI
+# 🎮 CLOOP CLI
 
 [![Node.js](https://img.shields.io/badge/Node.js-22.17.0-green.svg)](https://nodejs.org/)
 [![Cocos Engine](https://img.shields.io/badge/Cocos-Engine-orange.svg)](https://github.com/cocos/cocos4)
@@ -29,7 +29,7 @@ For native development, please refer to the [Native Development Setup Guide](htt
 
    ```bash
    git clone <repository-url>
-   cd cocos-cli
+   cd cloop
    ```
 
 2. **Install dependencies**
@@ -55,25 +55,25 @@ See [Quick Start Guide](docs/en/quick-start.md) for detailed usage steps.
 
 ```bash
 # Create project
-cocos create --project ./my-project
+cloop create --project ./my-project
 
 # Build project
-cocos build --project ./my-project --platform web-mobile
+cloop build --project ./my-project --platform web-mobile
 
 # Import project
-cocos import --project ./my-project
+cloop import --project ./my-project
 
 # Show project information
-cocos info --project ./my-project
+cloop info --project ./my-project
 
 # Start MCP server
-cocos start-mcp-server --project ./my-project --port 9527
+cloop start-mcp-server --project ./my-project --port 9527
 
 # Interactive wizard
-cocos wizard
+cloop wizard
 
 # Display help
-cocos --help
+cloop --help
 ```
 
 For detailed command documentation, see [Commands Documentation](docs/en/commands.md).

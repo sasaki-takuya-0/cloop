@@ -1,4 +1,4 @@
-# 🎮 Cocos CLI
+# 🎮 Cloop CLI
 
 [![Node.js](https://img.shields.io/badge/Node.js-22.17.0-green.svg)](https://nodejs.org/)
 [![Cocos Engine](https://img.shields.io/badge/Cocos-Engine-orange.svg)](https://github.com/cocos/cocos4)
@@ -29,7 +29,7 @@
 
    ```bash
    git clone <repository-url>
-   cd cocos-cli
+   cd cloop
    ```
 
 2. **安装依赖**
@@ -55,25 +55,25 @@
 
 ```bash
 # 创建项目
-cocos create --project ./my-project
+cloop create --project ./my-project
 
 # 构建项目
-cocos build --project ./my-project --platform web-mobile
+cloop build --project ./my-project --platform web-mobile
 
 # 导入项目
-cocos import --project ./my-project
+cloop import --project ./my-project
 
 # 显示项目信息
-cocos info --project ./my-project
+cloop info --project ./my-project
 
 # 启动 MCP 服务器
-cocos start-mcp-server --project ./my-project --port 9527
+cloop start-mcp-server --project ./my-project --port 9527
 
 # 交互式向导
-cocos wizard
+cloop wizard
 
 # 显示帮助
-cocos --help
+cloop --help
 ```
 
 详细命令说明请查看 [Commands 文档](docs/zh/commands.md)。
@@ -90,7 +90,7 @@ npm run build
 npm link
 
 # 测试命令
-cocos --help
+cloop --help
 ```
 
 ### 故障排除
@@ -99,7 +99,7 @@ cocos --help
 
    ```bash
    npm list -g --depth=0
-   npm unlink -g cocos-cli
+   npm unlink -g cloop
    npm link
    ```
 
@@ -113,7 +113,7 @@ cocos --help
 3. **调试模式**
 
    ```bash
-   cocos --debug build --project ./my-project
+   cloop --debug build --project ./my-project
    ```
 
 ## 🔧 开发工具

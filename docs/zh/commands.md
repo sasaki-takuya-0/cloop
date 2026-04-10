@@ -1,17 +1,17 @@
-# Cocos CLI 命令
+# Cloop CLI 命令
 
-本目录包含 Cocos CLI 的所有命令实现。
+本目录包含 Cloop CLI 的所有命令实现。
 
 ## 可用命令
 
-### `cocos create`
+### `cloop create`
 
 创建一个新的 Cocos 项目
 
 **用法:**
 
 ```bash
-cocos create --path <target-path> [options]
+cloop create --path <target-path> [options]
 ```
 
 **必需参数:**
@@ -25,18 +25,18 @@ cocos create --path <target-path> [options]
 **示例:**
 
 ```bash
-cocos create --path /path/to/MyGame --type 3d
-cocos create --path ./My2dGame --type 2d
+cloop create --path /path/to/MyGame --type 3d
+cloop create --path ./My2dGame --type 2d
 ```
 
-### `cocos build`
+### `cloop build`
 
 构建 Cocos 项目
 
 **用法:**
 
 ```bash
-cocos build --project <project-path> [options]
+cloop build --project <project-path> [options]
 ```
 
 **必需参数:**
@@ -54,17 +54,17 @@ cocos build --project <project-path> [options]
 **示例:**
 
 ```bash
-cocos build --project /path/to/project --platform web-mobile
+cloop build --project /path/to/project --platform web-mobile
 ```
 
-### `cocos start-mcp-server`
+### `cloop start-mcp-server`
 
 启动 MCP (Model Context Protocol) 服务器
 
 **用法:**
 
 ```bash
-cocos start-mcp-server --project <project-path> [options]
+cloop start-mcp-server --project <project-path> [options]
 ```
 
 **必需参数:**
@@ -78,17 +78,17 @@ cocos start-mcp-server --project <project-path> [options]
 **示例:**
 
 ```bash
-cocos start-mcp-server --project /path/to/project --port 3000
+cloop start-mcp-server --project /path/to/project --port 3000
 ```
 
-### `cocos wizard`
+### `cloop wizard`
 
 启动交互式向导
 
 **用法:**
 
 ```bash
-cocos wizard
+cloop wizard
 ```
 
 **描述:**
@@ -103,7 +103,7 @@ cocos wizard
 **示例:**
 
 ```bash
-cocos wizard
+cloop wizard
 ```
 
 ## 全局选项

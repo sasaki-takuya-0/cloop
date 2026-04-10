@@ -1,6 +1,6 @@
 # 🚀 快速开始指南
 
-本指南将帮助您快速上手 Cocos CLI，从安装到基本使用。
+本指南将帮助您快速上手 Cloop CLI，从安装到基本使用。
 
 ## 🛠️ 安装
 
@@ -14,7 +14,7 @@
 ```bash
 # 克隆仓库
 git clone <repository-url>
-cd cocos-cli
+cd cloop
 
 # 安装依赖
 npm run init
@@ -32,8 +32,8 @@ npm link
 
 ```bash
 # 检查命令是否可用
-cocos --help
-cocos --version
+cloop --help
+cloop --version
 ```
 
 ## 📚 基本使用
@@ -42,20 +42,20 @@ cocos --version
 
 ```bash
 # 创建新的 Cocos 项目
-cocos create --project ./my-game
+cloop create --project ./my-game
 
 # 指定项目类型（默认：3d）
-cocos create --project ./my-game --type 2d
+cloop create --project ./my-game --type 2d
 ```
 
 ### ⚡ 构建项目
 
 ```bash
 # 构建到 Web 移动平台
-cocos build --project ./my-game --platform web-mobile
+cloop build --project ./my-game --platform web-mobile
 
 # 调试模式构建
-cocos build --project ./my-game --platform web-mobile --debug
+cloop build --project ./my-game --platform web-mobile --debug
 ```
 
 ## 🎨 交互式向导
@@ -64,7 +64,7 @@ cocos build --project ./my-game --platform web-mobile --debug
 
 ```bash
 # 启动向导
-cocos wizard
+cloop wizard
 ```
 
 向导将引导您完成：
@@ -79,7 +79,7 @@ cocos wizard
 
 ```bash
 # 启动 MCP 服务器
-cocos start-mcp-server --project ./my-game --port 9527
+cloop start-mcp-server --project ./my-game --port 9527
 ```
 
 ## ⚙️ 常用选项
@@ -89,7 +89,7 @@ cocos start-mcp-server --project ./my-game --port 9527
 在 CI 环境或自动化脚本中使用：
 
 ```bash
-cocos --no-interactive build --project ./my-game
+cloop --no-interactive build --project ./my-game
 ```
 
 ### 🐛 调试模式
@@ -97,7 +97,7 @@ cocos --no-interactive build --project ./my-game
 获取详细的执行信息：
 
 ```bash
-cocos --debug build --project ./my-game
+cloop --debug build --project ./my-game
 ```
 
 ## 🔧 故障排除
@@ -109,7 +109,7 @@ cocos --debug build --project ./my-game
 npm list -g --depth=0
 
 # 重新链接
-npm unlink -g cocos-cli
+npm unlink -g cloop
 npm link
 ```
 
@@ -137,9 +137,9 @@ npm run build
 
 ```bash
 # 显示帮助信息
-cocos --help
+cloop --help
 
 # 显示特定命令的帮助
-cocos build --help
-cocos create --help
+cloop build --help
+cloop create --help
 ```

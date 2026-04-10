@@ -1,17 +1,17 @@
-# Cocos CLI Commands
+# Cloop CLI Commands
 
-This directory contains all command implementations for Cocos CLI.
+This directory contains all command implementations for Cloop CLI.
 
 ## Available Commands
 
-### `cocos create`
+### `cloop create`
 
 Create a new Cocos **project**
 
 **Usage:**
 
 ```bash
-cocos create --project <target-path> [options]
+cloop create --project <target-path> [options]
 ```
 
 **Required Parameters:**
@@ -25,18 +25,18 @@ cocos create --project <target-path> [options]
 **Examples:**
 
 ```bash
-cocos create --project /path/to/MyGame --type 3d
-cocos create --project ./My2dGame --type 2d
+cloop create --project /path/to/MyGame --type 3d
+cloop create --project ./My2dGame --type 2d
 ```
 
-### `cocos build`
+### `cloop build`
 
 Build Cocos project
 
 **Usage:**
 
 ```bash
-cocos build --project <project-path> [options]
+cloop build --project <project-path> [options]
 ```
 
 **Required Parameters:**
@@ -54,17 +54,17 @@ cocos build --project <project-path> [options]
 **Examples:**
 
 ```bash
-cocos build --project /path/to/project --platform web-mobile
+cloop build --project /path/to/project --platform web-mobile
 ```
 
-### `cocos start-mcp-server`
+### `cloop start-mcp-server`
 
 Start MCP (Model Context Protocol) server
 
 **Usage:**
 
 ```bash
-cocos start-mcp-server --project <project-path> [options]
+cloop start-mcp-server --project <project-path> [options]
 ```
 
 **Required Parameters:**
@@ -78,17 +78,17 @@ cocos start-mcp-server --project <project-path> [options]
 **Examples:**
 
 ```bash
-cocos start-mcp-server --project /path/to/project --port 3000
+cloop start-mcp-server --project /path/to/project --port 3000
 ```
 
-### `cocos wizard`
+### `cloop wizard`
 
 Start interactive wizard
 
 **Usage:**
 
 ```bash
-cocos wizard
+cloop wizard
 ```
 
 **Description:**
@@ -103,7 +103,7 @@ Start interactive wizard to guide you through project setup and operations. Prov
 **Examples:**
 
 ```bash
-cocos wizard
+cloop wizard
 ```
 
 ## Global Options

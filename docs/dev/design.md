@@ -64,12 +64,12 @@
 三、命令设计
 命令草案，使用子命令风格（类似 git / npm）：
 
-- cli 名称：cocos-cli
+- cli 名称：cloop
 - 基础命令：
-  - cocos create --path <project-dir> --type <2d|3d>
-  - cocos build <project-dir> --platform <web|android|ios> [--release]
-  - cocos start-mcp-server --project <project-dir> --port <port>
-  - cocos wizard：交互式向导
+  - cloop create --path <project-dir> --type <2d|3d>
+  - cloop build <project-dir> --platform <web|android|ios> [--release]
+  - cloop start-mcp-server --project <project-dir> --port <port>
+  - cloop wizard：交互式向导
   - ......
 - 全局选项：
   - -v, --version
@@ -87,7 +87,7 @@
   - Assets：项目资源的导入以及资源本地目录导入与平台构建
   - Migration: 针对不同版本项目做逐步迁移脚本？
 - 插件架构（可选）
-  - 使用 oclif 的插件体系或自建插件目录（扫描 node_modules 里的 cocos-cli-plugin-*）。
+  - 使用 oclif 的插件体系或自建插件目录（扫描 node_modules 里的 cloop-plugin-*）。
   - 定义 toolbox API（logger、fs、project, editor）供插件调用。
 
 ---
@@ -109,7 +109,7 @@
 ---
 七、发布与打包
 
-- 开发期：直接发布 npm 包并通过 npx cocos-cli 或全局安装 npm i -g.
+- 开发期：直接发布 npm 包并通过 npx cloop 或全局安装 npm i -g.
 - 如果希望用户无需 Node 环境：使用 pkg 或 nexe 打包为独立可执行文件（注意原生依赖与动态 require 限制）。
 - 提供 Homebrew（macOS）或 Scoop（Windows）安装脚本可提升体验（可选）。
 
