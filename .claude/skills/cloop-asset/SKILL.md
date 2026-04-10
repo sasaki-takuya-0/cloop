@@ -1,16 +1,16 @@
 ---
-name: cocos-asset
+name: cloop-asset
 description: "Manage assets in Cocos Creator asset database. Use when: querying asset info/meta/uuid/path/url, creating/saving/deleting/renaming/moving/importing/refreshing assets, reading/updating userData. Key subcommands: query, query-meta, query-uuid, query-path, query-url, create, save, delete, rename, move, import, reimport, refresh."
 ---
 
-# cocos asset
+# cloop asset
 
 Operate asset-related actions through the current Cocos Creator editor bridge.
 
 ## Usage
 
 ```bash
-cocos asset <subcommand> [options]
+cloop asset <subcommand> [options]
 ```
 
 ## Query Subcommands
@@ -43,16 +43,16 @@ cocos asset <subcommand> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ### Subcommand: query / query-meta / query-uuid / query-path
 
 ```bash
-cocos asset query --project-path <path> --url <url>
-cocos asset query-meta --project-path <path> --url <url>
-cocos asset query-uuid --project-path <path> --url <url>
-cocos asset query-path --project-path <path> --url <url>
+cloop asset query --project-path <path> --url <url>
+cloop asset query-meta --project-path <path> --url <url>
+cloop asset query-uuid --project-path <path> --url <url>
+cloop asset query-path --project-path <path> --url <url>
 ```
 
 #### Parameters
@@ -64,7 +64,7 @@ cocos asset query-path --project-path <path> --url <url>
 ### Subcommand: query-url
 
 ```bash
-cocos asset query-url --project-path <path> --uuid <uuid>
+cloop asset query-url --project-path <path> --uuid <uuid>
 ```
 
 #### Parameters
@@ -76,7 +76,7 @@ cocos asset query-url --project-path <path> --uuid <uuid>
 ### Subcommand: query-user-data
 
 ```bash
-cocos asset query-user-data --project-path <path> --url <url>
+cloop asset query-user-data --project-path <path> --url <url>
 ```
 
 #### Parameters
@@ -88,7 +88,7 @@ cocos asset query-user-data --project-path <path> --url <url>
 ### Subcommand: create
 
 ```bash
-cocos asset create --project-path <path> --url <url> [options]
+cloop asset create --project-path <path> --url <url> [options]
 ```
 
 #### Parameters
@@ -101,7 +101,7 @@ cocos asset create --project-path <path> --url <url> [options]
 ### Subcommand: save
 
 ```bash
-cocos asset save --project-path <path> --url <url> --content <text>
+cloop asset save --project-path <path> --url <url> --content <text>
 ```
 
 #### Parameters
@@ -114,7 +114,7 @@ cocos asset save --project-path <path> --url <url> --content <text>
 ### Subcommand: delete
 
 ```bash
-cocos asset delete --project-path <path> --url <url>
+cloop asset delete --project-path <path> --url <url>
 ```
 
 #### Parameters
@@ -126,7 +126,7 @@ cocos asset delete --project-path <path> --url <url>
 ### Subcommand: rename
 
 ```bash
-cocos asset rename --project-path <path> --source <url> --new-name <name>
+cloop asset rename --project-path <path> --source <url> --new-name <name>
 ```
 
 #### Parameters
@@ -139,7 +139,7 @@ cocos asset rename --project-path <path> --source <url> --new-name <name>
 ### Subcommand: move
 
 ```bash
-cocos asset move --project-path <path> --source <url> --target <url>
+cloop asset move --project-path <path> --source <url> --target <url>
 ```
 
 #### Parameters
@@ -152,7 +152,7 @@ cocos asset move --project-path <path> --source <url> --target <url>
 ### Subcommand: import
 
 ```bash
-cocos asset import --project-path <path> --source <filepath> --target <url>
+cloop asset import --project-path <path> --source <filepath> --target <url>
 ```
 
 #### Parameters
@@ -165,7 +165,7 @@ cocos asset import --project-path <path> --source <filepath> --target <url>
 ### Subcommand: reimport
 
 ```bash
-cocos asset reimport --project-path <path> --url <url>
+cloop asset reimport --project-path <path> --url <url>
 ```
 
 #### Parameters
@@ -177,7 +177,7 @@ cocos asset reimport --project-path <path> --url <url>
 ### Subcommand: refresh
 
 ```bash
-cocos asset refresh --project-path <path> [options]
+cloop asset refresh --project-path <path> [options]
 ```
 
 #### Parameters
@@ -189,7 +189,7 @@ cocos asset refresh --project-path <path> [options]
 ### Subcommand: update-user-data
 
 ```bash
-cocos asset update-user-data --project-path <path> --url <url> --data-path <path> --value <json>
+cloop asset update-user-data --project-path <path> --url <url> --data-path <path> --value <json>
 ```
 
 #### Parameters
@@ -203,7 +203,7 @@ cocos asset update-user-data --project-path <path> --url <url> --data-path <path
 ### Subcommand: update-default-user-data
 
 ```bash
-cocos asset update-default-user-data --project-path <path> --handler <handler> --data-path <path> --value <json>
+cloop asset update-default-user-data --project-path <path> --handler <handler> --data-path <path> --value <json>
 ```
 
 #### Parameters
@@ -217,12 +217,12 @@ cocos asset update-default-user-data --project-path <path> --handler <handler> -
 ## Examples
 
 ```bash
-cocos asset query --project-path /path/to/project --url db://assets/resources --json
-cocos asset query-url --project-path /path/to/project --uuid 1234-5678 --json
-cocos asset create --project-path /path/to/project --url db://assets/scripts/Hello.ts --content "console.log('hello')" --json
-cocos asset rename --project-path /path/to/project --source db://assets/old.ts --new-name new.ts --json
-cocos asset refresh --project-path /path/to/project --json
-cocos asset update-user-data --project-path /path/to/project --url db://assets/resources --data-path priority --value 8 --json
+cloop asset query --project-path /path/to/project --url db://assets/resources --json
+cloop asset query-url --project-path /path/to/project --uuid 1234-5678 --json
+cloop asset create --project-path /path/to/project --url db://assets/scripts/Hello.ts --content "console.log('hello')" --json
+cloop asset rename --project-path /path/to/project --source db://assets/old.ts --new-name new.ts --json
+cloop asset refresh --project-path /path/to/project --json
+cloop asset update-user-data --project-path /path/to/project --url db://assets/resources --data-path priority --value 8 --json
 ```
 
 ## Output
@@ -234,8 +234,8 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos node` -- ノード操作（アセットからノードを作成する場合は `cocos node create-from-asset`）
-- `cocos bridge-status` -- ブリッジ接続の確認
+- `cloop node` -- ノード操作（アセットからノードを作成する場合は `cloop node create-from-asset`）
+- `cloop bridge-status` -- ブリッジ接続の確認
 
 ## Notes
 
@@ -243,4 +243,4 @@ Returns JSON with:
 - userData 読み取りは `query-user-data` または `query-meta` の戻り値の `userData` フィールドを使う
 - `update-default-user-data` は戻り値が `null` でも bridge 到達済みのことがある（`acknowledged: null`）
 - `query-create-map` は 3.8.x bridge では未対応
-- bridge 接続が必要。接続状態は `cocos bridge-status` で確認できる
+- bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる

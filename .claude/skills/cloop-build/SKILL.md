@@ -1,16 +1,16 @@
 ---
-name: cocos-build
+name: cloop-build
 description: "Build a Cocos project from CLI. Use when: building for target platform, creating release builds. Key options: --platform (web-mobile/web-desktop/android/ios/...), --build-config, --sdkPath, --ndkPath."
 ---
 
-# cocos build
+# cloop build
 
 Build a Cocos project from CLI.
 
 ## Usage
 
 ```bash
-cocos build --project <path> --platform <platform> [options]
+cloop build --project <path> --platform <platform> [options]
 ```
 
 ## Global Options
@@ -36,9 +36,9 @@ cocos build --project <path> --platform <platform> [options]
 ## Examples
 
 ```bash
-cocos build --project /path/to/project --platform web-mobile
-cocos build --project /path/to/project --platform android --sdkPath /path/to/sdk --ndkPath /path/to/ndk
-cocos build --project /path/to/project --platform web-desktop --build-config /path/to/build-config.json
+cloop build --project /path/to/project --platform web-mobile
+cloop build --project /path/to/project --platform android --sdkPath /path/to/sdk --ndkPath /path/to/ndk
+cloop build --project /path/to/project --platform web-desktop --build-config /path/to/build-config.json
 ```
 
 ## Output
@@ -48,8 +48,8 @@ cocos build --project /path/to/project --platform web-desktop --build-config /pa
 
 ## Related Commands
 
-- `cocos make` -- ビルド成果物からネイティブプロジェクトを生成
-- `cocos run` -- ビルド成果物を実行
+- `cloop make` -- ビルド成果物からネイティブプロジェクトを生成
+- `cloop run` -- ビルド成果物を実行
 
 ## Notes
 

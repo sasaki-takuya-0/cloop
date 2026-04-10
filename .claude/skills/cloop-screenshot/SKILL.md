@@ -1,16 +1,16 @@
 ---
-name: cocos-screenshot
+name: cloop-screenshot
 description: "Capture a screenshot of scene view, game view, or full editor. Use when: checking visual state, verifying layout, debugging UI issues. Key options: --mode (scene/game/editor), --resolution-scale, --output-directory."
 ---
 
-# cocos screenshot
+# cloop screenshot
 
 Take a screenshot of the Cocos Creator scene view, game view, or full editor window.
 
 ## Usage
 
 ```bash
-cocos screenshot --project-path <path> [options]
+cloop screenshot --project-path <path> [options]
 ```
 
 ## Parameters
@@ -36,31 +36,31 @@ cocos screenshot --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # シーンビューをキャプチャ（デフォルト）
-cocos screenshot --project-path /path/to/project
+cloop screenshot --project-path /path/to/project
 
 # 明示的にシーンモード指定
-cocos screenshot --project-path /path/to/project --mode scene
+cloop screenshot --project-path /path/to/project --mode scene
 
 # エディタ全体をキャプチャ（従来の動作）
-cocos screenshot --project-path /path/to/project --mode editor
+cloop screenshot --project-path /path/to/project --mode editor
 
 # プレイモード中のゲーム画面をキャプチャ
-cocos play-mode --project-path /path/to/project --action play
-cocos screenshot --project-path /path/to/project --mode game
-cocos play-mode --project-path /path/to/project --action stop
+cloop play-mode --project-path /path/to/project --action play
+cloop screenshot --project-path /path/to/project --mode game
+cloop play-mode --project-path /path/to/project --action stop
 
 # editor モードで特定ウィンドウを指定
-cocos screenshot --project-path /path/to/project --mode editor --window-name "Scene"
+cloop screenshot --project-path /path/to/project --mode editor --window-name "Scene"
 
 # 低解像度で保存先指定
-cocos screenshot --project-path /path/to/project --resolution-scale 0.5 --output-directory /tmp/screenshots
+cloop screenshot --project-path /path/to/project --resolution-scale 0.5 --output-directory /tmp/screenshots
 ```
 
 ## Output
@@ -75,14 +75,14 @@ cocos screenshot --project-path /path/to/project --resolution-scale 0.5 --output
 
 ## Cross-references
 
-- `cocos focus-window` — スクリーンショット前にエディタウィンドウを前面に持ってくる
-- `cocos play-mode` — game モードでキャプチャする前にプレイモードを開始する
+- `cloop focus-window` — スクリーンショット前にエディタウィンドウを前面に持ってくる
+- `cloop play-mode` — game モードでキャプチャする前にプレイモードを開始する
 
 ## Notes
 
 - `scene` / `game` モードはエディタ内の preview パネルを直接キャプチャするため、エディタUI は含まれない
 - `editor` モードは従来どおりウィンドウ全体をキャプチャする
 - `--window-name` は `editor` モードでのみ有効。`scene` / `game` モードでは無視される
-- `cocos focus-window` を先に実行してエディタを前面に出してからキャプチャすると確実
+- `cloop focus-window` を先に実行してエディタを前面に出してからキャプチャすると確実
 - `--output-directory` 未指定時はプロジェクト直下の `screenshots/` ディレクトリに保存される
 - `--resolution-scale` は 0〜1 の範囲で指定し、1未満の場合のみ縮小される

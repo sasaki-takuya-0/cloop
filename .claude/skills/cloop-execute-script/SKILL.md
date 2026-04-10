@@ -1,16 +1,16 @@
 ---
-name: cocos-execute-script
+name: cloop-execute-script
 description: "Execute JavaScript code in Cocos Creator context (play mode or edit mode). Use when: automating editor tasks, inspecting runtime state, running custom logic. Key options: --code (required), --mode (play/edit), --timeout."
 ---
 
-# cocos execute-script
+# cloop execute-script
 
 Execute JavaScript code in the Cocos Creator editor context.
 
 ## Usage
 
 ```bash
-cocos execute-script --project-path <path> --code '<code>' [options]
+cloop execute-script --project-path <path> --code '<code>' [options]
 ```
 
 ## Parameters
@@ -25,7 +25,7 @@ cocos execute-script --project-path <path> --code '<code>' [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Execution Modes
@@ -58,19 +58,19 @@ cocos execute-script --project-path <path> --code '<code>' [options]
 
 ```bash
 # Get current scene name (play mode)
-cocos execute-script --project-path /path/to/project --code 'cc.director.getScene().name'
+cloop execute-script --project-path /path/to/project --code 'cc.director.getScene().name'
 
 # List all nodes in scene (play mode)
-cocos execute-script --project-path /path/to/project --code 'cc.director.getScene().children.map(n => n.name)'
+cloop execute-script --project-path /path/to/project --code 'cc.director.getScene().children.map(n => n.name)'
 
 # Get root node info via scene script (edit mode)
-cocos execute-script --project-path /path/to/project --mode edit --code 'return cce.Scene.rootNode.children.map(n => n.name)'
+cloop execute-script --project-path /path/to/project --mode edit --code 'return cce.Scene.rootNode.children.map(n => n.name)'
 
 # With custom timeout
-cocos execute-script --project-path /path/to/project --code 'heavyComputation()' --timeout 60000
+cloop execute-script --project-path /path/to/project --code 'heavyComputation()' --timeout 60000
 
 # JSON output
-cocos execute-script --project-path /path/to/project --code 'cc.director.getScene().name' --json
+cloop execute-script --project-path /path/to/project --code 'cc.director.getScene().name' --json
 ```
 
 ## Output
@@ -85,11 +85,11 @@ cocos execute-script --project-path /path/to/project --code 'cc.director.getScen
 
 ## Cross-references
 
-- `cocos play-mode` — play モードの開始・停止（`--mode play` の前に必要）
+- `cloop play-mode` — play モードの開始・停止（`--mode play` の前に必要）
 
 ## Notes
 
-- `play` モードではプレビューが実行中である必要がある（先に `cocos play-mode --action play` で開始する）
+- `play` モードではプレビューが実行中である必要がある（先に `cloop play-mode --action play` で開始する）
 - `edit` モードは `cce` オブジェクトでエディタシーン API にアクセスできる
 - コードは式として評価され、最後の式の値が `result` として返る
 - `edit` モードの scene script methods は同期関数のみ対応。async/Promise を返してもフレームワークは await しない

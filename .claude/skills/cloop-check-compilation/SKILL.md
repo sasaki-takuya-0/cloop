@@ -1,16 +1,16 @@
 ---
-name: cocos-check-compilation
+name: cloop-check-compilation
 description: "Run TypeScript compilation check on the Cocos Creator project. Use when: verifying code compiles after edits, checking for type errors."
 ---
 
-# cocos check-compilation
+# cloop check-compilation
 
 Run TypeScript compilation check on the Cocos Creator project.
 
 ## Usage
 
 ```bash
-cocos check-compilation --project-path <path> [options]
+cloop check-compilation --project-path <path> [options]
 ```
 
 ## Parameters
@@ -21,17 +21,17 @@ No additional parameters — only global options.
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # Check compilation
-cocos check-compilation --project-path /path/to/project
+cloop check-compilation --project-path /path/to/project
 
 # JSON output
-cocos check-compilation --project-path /path/to/project --json
+cloop check-compilation --project-path /path/to/project --json
 ```
 
 ## Output
@@ -52,7 +52,7 @@ cocos check-compilation --project-path /path/to/project --json
 
 ## Related Commands
 
-- `cocos get-logs` — コンパイル後のランタイムエラーをコンソールログで確認する
+- `cloop get-logs` — コンパイル後のランタイムエラーをコンソールログで確認する
 
 ## Notes
 

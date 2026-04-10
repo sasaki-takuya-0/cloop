@@ -1,16 +1,16 @@
 ---
-name: cocos-make
+name: cloop-make
 description: "Generate a native project from existing build output. Use when: creating native projects from builds, preparing for native compilation. Key options: --platform, --dest."
 ---
 
-# cocos make
+# cloop make
 
 Generate a native project from build artifacts.
 
 ## Usage
 
 ```bash
-cocos make --platform <platform> --dest <path>
+cloop make --platform <platform> --dest <path>
 ```
 
 ## Global Options
@@ -34,8 +34,8 @@ cocos make --platform <platform> --dest <path>
 ## Examples
 
 ```bash
-cocos make --platform android --dest /path/to/native-project
-cocos make --platform ios --dest /path/to/native-project
+cloop make --platform android --dest /path/to/native-project
+cloop make --platform ios --dest /path/to/native-project
 ```
 
 ## Output
@@ -45,8 +45,8 @@ cocos make --platform ios --dest /path/to/native-project
 
 ## Related Commands
 
-- `cocos build` -- プロジェクトのビルド（make の前に実行）
-- `cocos run` -- ビルド成果物の実行
+- `cloop build` -- プロジェクトのビルド（make の前に実行）
+- `cloop run` -- ビルド成果物の実行
 
 ## Notes
 

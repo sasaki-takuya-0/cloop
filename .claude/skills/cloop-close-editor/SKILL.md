@@ -1,16 +1,16 @@
 ---
-name: cocos-close-editor
+name: cloop-close-editor
 description: "Close Cocos Creator editor for a project. Use when: shutting down the editor, restarting after extension changes. Key options: --force, --skip-discard."
 ---
 
-# cocos close-editor
+# cloop close-editor
 
 Close (terminate) the Cocos Creator editor process for a specific project.
 
 ## Usage
 
 ```bash
-cocos close-editor --project-path <path> [options]
+cloop close-editor --project-path <path> [options]
 ```
 
 ## Global Options
@@ -31,16 +31,16 @@ cocos close-editor --project-path <path> [options]
 
 ```bash
 # Discard current unsaved scene changes, then close the editor
-cocos close-editor --project-path /path/to/project
+cloop close-editor --project-path /path/to/project
 
 # Force kill the editor
-cocos close-editor --project-path /path/to/project --force
+cloop close-editor --project-path /path/to/project --force
 
 # Skip pre-close discard
-cocos close-editor --project-path /path/to/project --skip-discard
+cloop close-editor --project-path /path/to/project --skip-discard
 
 # JSON output
-cocos close-editor --project-path /path/to/project --json
+cloop close-editor --project-path /path/to/project --json
 ```
 
 ## Output
@@ -52,7 +52,7 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos launch-editor` -- エディタの起動
+- `cloop launch-editor` -- エディタの起動
 
 ## Notes
 

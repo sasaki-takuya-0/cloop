@@ -1,16 +1,16 @@
 ---
-name: cocos-play-mode
+name: cloop-play-mode
 description: "Control Cocos Creator editor play mode (start/stop preview). Use when: starting play mode for testing, stopping preview, toggling play state. Key options: --action (play/stop)."
 ---
 
-# cocos play-mode
+# cloop play-mode
 
 Start or stop the Cocos Creator editor play mode (preview).
 
 ## Usage
 
 ```bash
-cocos play-mode --project-path <path> --action <action> [options]
+cloop play-mode --project-path <path> --action <action> [options]
 ```
 
 ## Parameters
@@ -23,20 +23,20 @@ cocos play-mode --project-path <path> --action <action> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # Start play mode
-cocos play-mode --project-path /path/to/project --action play
+cloop play-mode --project-path /path/to/project --action play
 
 # Stop play mode
-cocos play-mode --project-path /path/to/project --action stop
+cloop play-mode --project-path /path/to/project --action stop
 
 # JSON output
-cocos play-mode --project-path /path/to/project --action play --json
+cloop play-mode --project-path /path/to/project --action play --json
 ```
 
 ## Output
@@ -49,7 +49,7 @@ cocos play-mode --project-path /path/to/project --action play --json
 
 ## Related Commands
 
-- `cocos execute-script` — プレイモード中にゲームコードを実行する
+- `cloop execute-script` — プレイモード中にゲームコードを実行する
 
 ## Notes
 

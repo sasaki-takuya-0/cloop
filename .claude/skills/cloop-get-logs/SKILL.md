@@ -1,16 +1,16 @@
 ---
-name: cocos-get-logs
+name: cloop-get-logs
 description: "Retrieve console logs from Cocos Creator editor with filtering and search. Use when: checking logs, debugging errors, investigating failures. Key options: --log-level (debug/log/info/warn/error), --max-count, --search-text, --source (preview/renderer/main/all)."
 ---
 
-# cocos get-logs
+# cloop get-logs
 
 Retrieve console logs from the Cocos Creator editor.
 
 ## Usage
 
 ```bash
-cocos get-logs --project-path <path> [options]
+cloop get-logs --project-path <path> [options]
 ```
 
 ## Parameters
@@ -27,26 +27,26 @@ cocos get-logs --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # Get recent preview logs
-cocos get-logs --project-path /path/to/project
+cloop get-logs --project-path /path/to/project
 
 # Get only errors
-cocos get-logs --project-path /path/to/project --log-level error
+cloop get-logs --project-path /path/to/project --log-level error
 
 # Search for specific text
-cocos get-logs --project-path /path/to/project --search-text "TypeError"
+cloop get-logs --project-path /path/to/project --search-text "TypeError"
 
 # Regex search across all sources
-cocos get-logs --project-path /path/to/project --search-text "Missing.*component" --use-regex --source all
+cloop get-logs --project-path /path/to/project --search-text "Missing.*component" --use-regex --source all
 
 # JSON output
-cocos get-logs --project-path /path/to/project --json
+cloop get-logs --project-path /path/to/project --json
 ```
 
 ## Output
@@ -73,7 +73,7 @@ cocos get-logs --project-path /path/to/project --json
 
 ## Cross-references
 
-- `cocos clear-console` — ログバッファをリセットする
+- `cloop clear-console` — ログバッファをリセットする
 
 ## Notes
 
@@ -81,5 +81,5 @@ cocos get-logs --project-path /path/to/project --json
 - `renderer` ソースはエディタ renderer プロセスのログをキャプチャする
 - `main` ソースはエディタ main プロセスのログをキャプチャする（拡張の console.log 等）
 - ログはメモリ内バッファに保持される（最大1000件）。バッファが満杯になると古いエントリから破棄される
-- `cocos clear-console` でバッファをリセットできる
+- `cloop clear-console` でバッファをリセットできる
 - `--log-level` は最小レベルの指定。`warn` を指定すると `warn` と `error` が返る

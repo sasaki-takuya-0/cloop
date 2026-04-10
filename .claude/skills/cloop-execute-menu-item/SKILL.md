@@ -1,16 +1,16 @@
 ---
-name: cocos-execute-menu-item
+name: cloop-execute-menu-item
 description: "Execute a menu item in the Cocos Creator editor by path. Use when: triggering editor menu commands, automating menu actions. Key options: --menu-item-path (required)."
 ---
 
-# cocos execute-menu-item
+# cloop execute-menu-item
 
 Execute a menu item in the Cocos Creator editor by its path.
 
 ## Usage
 
 ```bash
-cocos execute-menu-item --project-path <path> --menu-item-path <menuPath> [options]
+cloop execute-menu-item --project-path <path> --menu-item-path <menuPath> [options]
 ```
 
 ## Parameters
@@ -23,20 +23,20 @@ cocos execute-menu-item --project-path <path> --menu-item-path <menuPath> [optio
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # Save the current scene
-cocos execute-menu-item --project-path /path/to/project --menu-item-path "File/Save Scene"
+cloop execute-menu-item --project-path /path/to/project --menu-item-path "File/Save Scene"
 
 # Refresh assets
-cocos execute-menu-item --project-path /path/to/project --menu-item-path "Developer/Refresh"
+cloop execute-menu-item --project-path /path/to/project --menu-item-path "Developer/Refresh"
 
 # JSON output
-cocos execute-menu-item --project-path /path/to/project --menu-item-path "File/Save Scene" --json
+cloop execute-menu-item --project-path /path/to/project --menu-item-path "File/Save Scene" --json
 ```
 
 ## Output
@@ -49,10 +49,10 @@ cocos execute-menu-item --project-path /path/to/project --menu-item-path "File/S
 
 ## Related Commands
 
-- `cocos get-menu-items` — 利用可能なメニューパスを検索・一覧する
+- `cloop get-menu-items` — 利用可能なメニューパスを検索・一覧する
 
 ## Notes
 
 - メニュー項目が存在し、かつ有効（enabled）でないと実行は失敗する
-- パスは `cocos get-menu-items` で取得できる `path` フィールドの値をそのまま使う
+- パスは `cloop get-menu-items` で取得できる `path` フィールドの値をそのまま使う
 - タイムアウトは10秒

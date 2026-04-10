@@ -1,16 +1,16 @@
 ---
-name: cocos-node
+name: cloop-node
 description: "Manage scene nodes in Cocos Creator. Use when: querying scene hierarchy, creating/deleting nodes, updating node properties. Key subcommands: query, create, create-from-asset, update, delete."
 ---
 
-# cocos node
+# cloop node
 
 Operate node-level actions in the current Cocos Creator scene.
 
 ## Usage
 
 ```bash
-cocos node <subcommand> [options]
+cloop node <subcommand> [options]
 ```
 
 ## Subcommands
@@ -27,13 +27,13 @@ cocos node <subcommand> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ### Subcommand: query
 
 ```bash
-cocos node query --project-path <path> [options]
+cloop node query --project-path <path> [options]
 ```
 
 #### Parameters
@@ -47,7 +47,7 @@ cocos node query --project-path <path> [options]
 ### Subcommand: create
 
 ```bash
-cocos node create --project-path <path> [options]
+cloop node create --project-path <path> [options]
 ```
 
 #### Parameters
@@ -61,7 +61,7 @@ cocos node create --project-path <path> [options]
 ### Subcommand: create-from-asset
 
 ```bash
-cocos node create-from-asset --project-path <path> --asset-uuid <uuid> [options]
+cloop node create-from-asset --project-path <path> --asset-uuid <uuid> [options]
 ```
 
 #### Parameters
@@ -76,7 +76,7 @@ cocos node create-from-asset --project-path <path> --asset-uuid <uuid> [options]
 ### Subcommand: update
 
 ```bash
-cocos node update --project-path <path> --path <nodePath> [options]
+cloop node update --project-path <path> --path <nodePath> [options]
 ```
 
 #### Parameters
@@ -94,7 +94,7 @@ cocos node update --project-path <path> --path <nodePath> [options]
 ### Subcommand: delete
 
 ```bash
-cocos node delete --project-path <path> --path <nodePath>
+cloop node delete --project-path <path> --path <nodePath>
 ```
 
 #### Parameters
@@ -106,11 +106,11 @@ cocos node delete --project-path <path> --path <nodePath>
 ## Examples
 
 ```bash
-cocos node query --project-path /path/to/project --path "Canvas/Button" --components --json
-cocos node create --project-path /path/to/project --parent "Canvas" --name "Enemy" --position "10,20,0" --json
-cocos node create-from-asset --project-path /path/to/project --asset-uuid 1234-5678 --parent "Canvas" --json
-cocos node update --project-path /path/to/project --path "Canvas/Enemy" --active false --position "0,0,0" --json
-cocos node delete --project-path /path/to/project --path "Canvas/Enemy" --json
+cloop node query --project-path /path/to/project --path "Canvas/Button" --components --json
+cloop node create --project-path /path/to/project --parent "Canvas" --name "Enemy" --position "10,20,0" --json
+cloop node create-from-asset --project-path /path/to/project --asset-uuid 1234-5678 --parent "Canvas" --json
+cloop node update --project-path /path/to/project --path "Canvas/Enemy" --active false --position "0,0,0" --json
+cloop node delete --project-path /path/to/project --path "Canvas/Enemy" --json
 ```
 
 ## Output
@@ -122,12 +122,12 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos component` -- コンポーネント操作（ノード上のコンポーネント追加・更新・削除）
-- `cocos bridge-status` -- ブリッジ接続の確認
+- `cloop component` -- コンポーネント操作（ノード上のコンポーネント追加・更新・削除）
+- `cloop bridge-status` -- ブリッジ接続の確認
 
 ## Notes
 
 - ベクトルは `x,y,z` 形式（カンマ区切り、スペースなし）
 - `query` は `--no-children` で子ノードを省略、`--components` でコンポーネント詳細を含めることができる
 - `create-from-asset` は Prefab 等のアセットからノードをインスタンス化する。非同期ロードを内部で処理する
-- bridge 接続が必要。接続状態は `cocos bridge-status` で確認できる
+- bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる

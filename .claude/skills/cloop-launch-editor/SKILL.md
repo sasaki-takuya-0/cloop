@@ -1,16 +1,16 @@
 ---
-name: cocos-launch-editor
+name: cloop-launch-editor
 description: "Launch Cocos Creator editor for a project. Use when: opening a project in the editor, starting the editor after extension changes. Key options: --editor-path."
 ---
 
-# cocos launch-editor
+# cloop launch-editor
 
 Launch Cocos Creator editor for a specific project. If the editor is already running, focuses the existing window instead.
 
 ## Usage
 
 ```bash
-cocos launch-editor --project-path <path> [options]
+cloop launch-editor --project-path <path> [options]
 ```
 
 ## Global Options
@@ -30,13 +30,13 @@ cocos launch-editor --project-path <path> [options]
 
 ```bash
 # Launch editor for a project (auto-detects editor version from package.json)
-cocos launch-editor --project-path /path/to/project
+cloop launch-editor --project-path /path/to/project
 
 # Launch with a specific editor version
-cocos launch-editor --project-path /path/to/project --editor-path /Applications/Cocos/Creator/3.8.6/CocosCreator.app
+cloop launch-editor --project-path /path/to/project --editor-path /Applications/Cocos/Creator/3.8.6/CocosCreator.app
 
 # JSON output
-cocos launch-editor --project-path /path/to/project --json
+cloop launch-editor --project-path /path/to/project --json
 ```
 
 ## Output
@@ -48,8 +48,8 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos close-editor` -- エディタの終了
-- `cocos bridge-status` -- ブリッジ接続の確認（エディタ起動後に使用）
+- `cloop close-editor` -- エディタの終了
+- `cloop bridge-status` -- ブリッジ接続の確認（エディタ起動後に使用）
 
 ## Notes
 

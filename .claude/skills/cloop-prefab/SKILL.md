@@ -1,16 +1,16 @@
 ---
-name: cocos-prefab
+name: cloop-prefab
 description: "Manage prefabs in Cocos Creator. Use when: querying prefab info, creating/applying/reverting/unpacking prefabs. Key subcommands: query-info, create, apply, revert, unpack."
 ---
 
-# cocos prefab
+# cloop prefab
 
 Operate prefab-related actions in the current Cocos Creator scene.
 
 ## Usage
 
 ```bash
-cocos prefab <subcommand> [options]
+cloop prefab <subcommand> [options]
 ```
 
 ## Subcommands
@@ -27,13 +27,13 @@ cocos prefab <subcommand> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ### Subcommand: query-info
 
 ```bash
-cocos prefab query-info --project-path <path> --path <nodePath>
+cloop prefab query-info --project-path <path> --path <nodePath>
 ```
 
 #### Parameters
@@ -45,7 +45,7 @@ cocos prefab query-info --project-path <path> --path <nodePath>
 ### Subcommand: create
 
 ```bash
-cocos prefab create --project-path <path> --node-path <path> --save-path <url>
+cloop prefab create --project-path <path> --node-path <path> --save-path <url>
 ```
 
 #### Parameters
@@ -58,7 +58,7 @@ cocos prefab create --project-path <path> --node-path <path> --save-path <url>
 ### Subcommand: apply
 
 ```bash
-cocos prefab apply --project-path <path> --path <nodePath>
+cloop prefab apply --project-path <path> --path <nodePath>
 ```
 
 #### Parameters
@@ -70,7 +70,7 @@ cocos prefab apply --project-path <path> --path <nodePath>
 ### Subcommand: revert
 
 ```bash
-cocos prefab revert --project-path <path> --path <nodePath>
+cloop prefab revert --project-path <path> --path <nodePath>
 ```
 
 #### Parameters
@@ -82,7 +82,7 @@ cocos prefab revert --project-path <path> --path <nodePath>
 ### Subcommand: unpack
 
 ```bash
-cocos prefab unpack --project-path <path> --path <nodePath> [options]
+cloop prefab unpack --project-path <path> --path <nodePath> [options]
 ```
 
 #### Parameters
@@ -95,11 +95,11 @@ cocos prefab unpack --project-path <path> --path <nodePath> [options]
 ## Examples
 
 ```bash
-cocos prefab query-info --project-path /path/to/project --path "Canvas/Item" --json
-cocos prefab create --project-path /path/to/project --node-path "Canvas/Item" --save-path "db://assets/Item.prefab" --json
-cocos prefab apply --project-path /path/to/project --path "Canvas/Item" --json
-cocos prefab revert --project-path /path/to/project --path "Canvas/Item" --json
-cocos prefab unpack --project-path /path/to/project --path "Canvas/Item" --recursive --json
+cloop prefab query-info --project-path /path/to/project --path "Canvas/Item" --json
+cloop prefab create --project-path /path/to/project --node-path "Canvas/Item" --save-path "db://assets/Item.prefab" --json
+cloop prefab apply --project-path /path/to/project --path "Canvas/Item" --json
+cloop prefab revert --project-path /path/to/project --path "Canvas/Item" --json
+cloop prefab unpack --project-path /path/to/project --path "Canvas/Item" --recursive --json
 ```
 
 ## Output
@@ -111,9 +111,9 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos node` -- ノード操作（Prefab インスタンスのノード作成は `cocos node create-from-asset`）
-- `cocos asset` -- アセット操作（Prefab アセットの情報取得など）
-- `cocos bridge-status` -- ブリッジ接続の確認
+- `cloop node` -- ノード操作（Prefab インスタンスのノード作成は `cloop node create-from-asset`）
+- `cloop asset` -- アセット操作（Prefab アセットの情報取得など）
+- `cloop bridge-status` -- ブリッジ接続の確認
 
 ## Notes
 
@@ -121,4 +121,4 @@ Returns JSON with:
 - `apply`, `revert`, `unpack` は Prefab インスタンスの node path が必要
 - 3.8.3 では scene message ではなく `cce.Prefab` を scene script から直接呼び出す実装になっている
 - `apply` は戻り値が `false` でも実際には適用されているケースがある
-- bridge 接続が必要。接続状態は `cocos bridge-status` で確認できる
+- bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる

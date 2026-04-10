@@ -1,16 +1,16 @@
 ---
-name: cocos-install-project-extension
-description: "Install the cocos-cli-bridge extension into a target Cocos project by copy. Use when: setting up the bridge extension in a new project. Key options: --force."
+name: cloop-install-project-extension
+description: "Install the cloop-bridge extension into a target Cocos project by copy. Use when: setting up the bridge extension in a new project. Key options: --force."
 ---
 
-# cocos install-project-extension
+# cloop install-project-extension
 
-Copy `cocos-cli-bridge` into a target Cocos project.
+Copy `cloop-bridge` into a target Cocos project.
 
 ## Usage
 
 ```bash
-cocos install-project-extension --project-path <path> [options]
+cloop install-project-extension --project-path <path> [options]
 ```
 
 ## Global Options
@@ -24,15 +24,15 @@ cocos install-project-extension --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--source-path <path>` | Source `cocos-cli-bridge` directory (default: cloop extension path) |
+| `--source-path <path>` | Source `cloop-bridge` directory (default: cloop extension path) |
 | `--force` | Replace an existing target extension |
 
 ## Examples
 
 ```bash
-cocos install-project-extension --project-path /path/to/project
-cocos install-project-extension --project-path /path/to/project --force
-cocos install-project-extension --project-path /path/to/project --force --json
+cloop install-project-extension --project-path /path/to/project
+cloop install-project-extension --project-path /path/to/project --force
+cloop install-project-extension --project-path /path/to/project --force --json
 ```
 
 ## Output
@@ -46,11 +46,11 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos refresh-project-extension` -- ビルド + コピーを一括実行
+- `cloop refresh-project-extension` -- ビルド + コピーを一括実行
 
 ## Notes
 
-- 配置先は `<project>/extensions/cocos-cli-bridge`
+- 配置先は `<project>/extensions/cloop-bridge`
 - install は copy のみ
 - 既存 symlink がある project も `--force` で copy に置き換えられる
 - extension 更新後は target project の Cocos Editor 再起動が必要

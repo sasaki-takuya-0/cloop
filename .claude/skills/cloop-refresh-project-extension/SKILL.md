@@ -1,16 +1,16 @@
 ---
-name: cocos-refresh-project-extension
-description: "Build the local cocos-cli-bridge extension and copy it into a target Cocos project in one step. Use when: updating the extension after source changes, syncing latest bridge code."
+name: cloop-refresh-project-extension
+description: "Build the local cloop-bridge extension and copy it into a target Cocos project in one step. Use when: updating the extension after source changes, syncing latest bridge code."
 ---
 
-# cocos refresh-project-extension
+# cloop refresh-project-extension
 
-Build `cocos-cli-bridge` and copy it into a target Cocos project.
+Build `cloop-bridge` and copy it into a target Cocos project.
 
 ## Usage
 
 ```bash
-cocos refresh-project-extension --project-path <path> [options]
+cloop refresh-project-extension --project-path <path> [options]
 ```
 
 ## Global Options
@@ -24,13 +24,13 @@ cocos refresh-project-extension --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--source-path <path>` | Source `cocos-cli-bridge` directory (default: cloop extension path) |
+| `--source-path <path>` | Source `cloop-bridge` directory (default: cloop extension path) |
 
 ## Examples
 
 ```bash
-cocos refresh-project-extension --project-path /path/to/project
-cocos refresh-project-extension --project-path /path/to/project --json
+cloop refresh-project-extension --project-path /path/to/project
+cloop refresh-project-extension --project-path /path/to/project --json
 ```
 
 ## Output
@@ -47,10 +47,10 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos install-project-extension` -- コピーのみ（ビルドなし）
+- `cloop install-project-extension` -- コピーのみ（ビルドなし）
 
 ## Notes
 
-- 内部で `npx tsc -p extensions/cocos-cli-bridge/tsconfig.json` を実行してからコピーする
+- 内部で `npx tsc -p extensions/cloop-bridge/tsconfig.json` を実行してからコピーする
 - コピーは `install-project-extension --force` 相当（既存を上書き）
 - ローカル開発中はこれを使うのが基本

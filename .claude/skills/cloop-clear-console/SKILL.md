@@ -1,16 +1,16 @@
 ---
-name: cocos-clear-console
+name: cloop-clear-console
 description: "Clear console logs in the Cocos Creator editor. Use when: clearing console before tests, starting fresh debugging session. Key options: --add-confirmation-message."
 ---
 
-# cocos clear-console
+# cloop clear-console
 
 Clear all console log entries in the Cocos Creator editor.
 
 ## Usage
 
 ```bash
-cocos clear-console --project-path <path> [options]
+cloop clear-console --project-path <path> [options]
 ```
 
 ## Parameters
@@ -23,20 +23,20 @@ cocos clear-console --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ## Examples
 
 ```bash
 # Clear console
-cocos clear-console --project-path /path/to/project
+cloop clear-console --project-path /path/to/project
 
 # Clear with confirmation message
-cocos clear-console --project-path /path/to/project --add-confirmation-message
+cloop clear-console --project-path /path/to/project --add-confirmation-message
 
 # JSON output
-cocos clear-console --project-path /path/to/project --json
+cloop clear-console --project-path /path/to/project --json
 ```
 
 ## Output
@@ -48,7 +48,7 @@ cocos clear-console --project-path /path/to/project --json
 
 ## Related Commands
 
-- `cocos get-logs` — コンソールログを取得する
+- `cloop get-logs` — コンソールログを取得する
 
 ## Notes
 

@@ -1,16 +1,16 @@
 ---
-name: cocos-focus-window
+name: cloop-focus-window
 description: "Bring Cocos Creator editor window to front. Use when: focusing editor before screenshots, bringing editor to foreground. Key options: --project-path."
 ---
 
-# cocos focus-window
+# cloop focus-window
 
 Bring a Cocos Creator editor window to the front (OS-level).
 
 ## Usage
 
 ```bash
-cocos focus-window [options]
+cloop focus-window [options]
 ```
 
 ## Parameters
@@ -23,10 +23,10 @@ cocos focus-window [options]
 
 ```bash
 # Focus the Cocos Creator window
-cocos focus-window
+cloop focus-window
 
 # Focus window for a specific project
-cocos focus-window --project-path /path/to/project
+cloop focus-window --project-path /path/to/project
 ```
 
 ## Output
@@ -38,7 +38,7 @@ cocos focus-window --project-path /path/to/project
 
 ## Related Commands
 
-- `cocos screenshot` — エディタウィンドウのスクリーンショットを撮影する
+- `cloop screenshot` — エディタウィンドウのスクリーンショットを撮影する
 
 ## Notes
 

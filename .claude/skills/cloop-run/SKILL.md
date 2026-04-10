@@ -1,16 +1,16 @@
 ---
-name: cocos-run
+name: cloop-run
 description: "Run built Cocos output or launch a target platform flow. Use when: running built output, testing on target platform. Key options: --platform, --dest."
 ---
 
-# cocos run
+# cloop run
 
 Run a built Cocos project.
 
 ## Usage
 
 ```bash
-cocos run --platform <platform> --dest <path>
+cloop run --platform <platform> --dest <path>
 ```
 
 ## Global Options
@@ -34,8 +34,8 @@ cocos run --platform <platform> --dest <path>
 ## Examples
 
 ```bash
-cocos run --platform web-mobile --dest /path/to/build/web-mobile
-cocos run --platform android --dest /path/to/native-project
+cloop run --platform web-mobile --dest /path/to/build/web-mobile
+cloop run --platform android --dest /path/to/native-project
 ```
 
 ## Output
@@ -45,8 +45,8 @@ cocos run --platform android --dest /path/to/native-project
 
 ## Related Commands
 
-- `cocos build` -- プロジェクトのビルド
-- `cocos make` -- ネイティブプロジェクトの生成
+- `cloop build` -- プロジェクトのビルド
+- `cloop make` -- ネイティブプロジェクトの生成
 
 ## Notes
 

@@ -1,16 +1,16 @@
 ---
-name: cocos-scene
+name: cloop-scene
 description: "Manage scenes in Cocos Creator. Use when: querying current scene, opening/closing/saving/creating/reloading scenes. Key subcommands: query-current, open, close, save, create, reload."
 ---
 
-# cocos scene
+# cloop scene
 
 Operate scene-level actions through the current Cocos Creator editor bridge.
 
 ## Usage
 
 ```bash
-cocos scene <subcommand> [options]
+cloop scene <subcommand> [options]
 ```
 
 ## Subcommands
@@ -28,13 +28,13 @@ cocos scene <subcommand> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ### Subcommand: query-current
 
 ```bash
-cocos scene query-current --project-path <path>
+cloop scene query-current --project-path <path>
 ```
 
 #### Parameters
@@ -44,7 +44,7 @@ cocos scene query-current --project-path <path>
 ### Subcommand: open
 
 ```bash
-cocos scene open --project-path <path> --url <url> [options]
+cloop scene open --project-path <path> --url <url> [options]
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ cocos scene open --project-path <path> --url <url> [options]
 ### Subcommand: close
 
 ```bash
-cocos scene close --project-path <path> [options]
+cloop scene close --project-path <path> [options]
 ```
 
 #### Parameters
@@ -69,7 +69,7 @@ cocos scene close --project-path <path> [options]
 ### Subcommand: save
 
 ```bash
-cocos scene save --project-path <path>
+cloop scene save --project-path <path>
 ```
 
 #### Parameters
@@ -79,7 +79,7 @@ cocos scene save --project-path <path>
 ### Subcommand: create
 
 ```bash
-cocos scene create --project-path <path> [options]
+cloop scene create --project-path <path> [options]
 ```
 
 #### Parameters
@@ -91,7 +91,7 @@ cocos scene create --project-path <path> [options]
 ### Subcommand: reload
 
 ```bash
-cocos scene reload --project-path <path> [options]
+cloop scene reload --project-path <path> [options]
 ```
 
 #### Parameters
@@ -103,12 +103,12 @@ cocos scene reload --project-path <path> [options]
 ## Examples
 
 ```bash
-cocos scene query-current --project-path /path/to/project --json
-cocos scene open --project-path /path/to/project --url db://assets/scenes/main.scene --json
-cocos scene save --project-path /path/to/project --json
-cocos scene close --project-path /path/to/project --json
-cocos scene create --project-path /path/to/project --json
-cocos scene reload --project-path /path/to/project --json
+cloop scene query-current --project-path /path/to/project --json
+cloop scene open --project-path /path/to/project --url db://assets/scenes/main.scene --json
+cloop scene save --project-path /path/to/project --json
+cloop scene close --project-path /path/to/project --json
+cloop scene create --project-path /path/to/project --json
+cloop scene reload --project-path /path/to/project --json
 ```
 
 ## Output
@@ -121,12 +121,12 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos asset` -- アセット操作（シーンファイルの情報取得など）
-- `cocos bridge-status` -- ブリッジ接続の確認
+- `cloop asset` -- アセット操作（シーンファイルの情報取得など）
+- `cloop bridge-status` -- ブリッジ接続の確認
 
 ## Notes
 
 - `open`, `close`, `create`, `reload` はデフォルトで現在の未保存変更を自動的に破棄してから操作を実行する
 - `--skip-discard` を指定すると、未保存変更がある場合に操作を中止する（保存ダイアログのリスクを許容する場合に使用）
 - `save` と `query-current` は未保存変更の破棄処理を行わない
-- bridge 接続が必要。接続状態は `cocos bridge-status` で確認できる
+- bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる

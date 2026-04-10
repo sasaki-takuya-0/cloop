@@ -1,16 +1,16 @@
 ---
-name: cocos-component
+name: cloop-component
 description: "Manage components on scene nodes in Cocos Creator. Use when: listing component types, querying/adding/removing/updating components. Key subcommands: list-types, query, add, remove, update."
 ---
 
-# cocos component
+# cloop component
 
 Operate components on nodes in the current Cocos Creator scene.
 
 ## Usage
 
 ```bash
-cocos component <subcommand> [options]
+cloop component <subcommand> [options]
 ```
 
 ## Subcommands
@@ -27,13 +27,13 @@ cocos component <subcommand> [options]
 
 | Option | Description |
 |--------|-------------|
-| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cocos-cli-bridge.json`. |
+| `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
 
 ### Subcommand: list-types
 
 ```bash
-cocos component list-types --project-path <path>
+cloop component list-types --project-path <path>
 ```
 
 #### Parameters
@@ -43,7 +43,7 @@ cocos component list-types --project-path <path>
 ### Subcommand: query
 
 ```bash
-cocos component query --project-path <path> --path <nodePath> --type <componentType> [options]
+cloop component query --project-path <path> --path <nodePath> --type <componentType> [options]
 ```
 
 #### Parameters
@@ -57,7 +57,7 @@ cocos component query --project-path <path> --path <nodePath> --type <componentT
 ### Subcommand: add
 
 ```bash
-cocos component add --project-path <path> --path <nodePath> --type <componentType>
+cloop component add --project-path <path> --path <nodePath> --type <componentType>
 ```
 
 #### Parameters
@@ -70,7 +70,7 @@ cocos component add --project-path <path> --path <nodePath> --type <componentTyp
 ### Subcommand: remove
 
 ```bash
-cocos component remove --project-path <path> --path <nodePath> --type <componentType> [options]
+cloop component remove --project-path <path> --path <nodePath> --type <componentType> [options]
 ```
 
 #### Parameters
@@ -84,7 +84,7 @@ cocos component remove --project-path <path> --path <nodePath> --type <component
 ### Subcommand: update
 
 ```bash
-cocos component update --project-path <path> --path <nodePath> --type <componentType> --props <json> [options]
+cloop component update --project-path <path> --path <nodePath> --type <componentType> --props <json> [options]
 ```
 
 #### Parameters
@@ -99,11 +99,11 @@ cocos component update --project-path <path> --path <nodePath> --type <component
 ## Examples
 
 ```bash
-cocos component list-types --project-path /path/to/project --json
-cocos component query --project-path /path/to/project --path "Main Camera" --type "cc.Camera" --json
-cocos component add --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --json
-cocos component update --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --props '{"grayscale":true}' --json
-cocos component remove --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --json
+cloop component list-types --project-path /path/to/project --json
+cloop component query --project-path /path/to/project --path "Main Camera" --type "cc.Camera" --json
+cloop component add --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --json
+cloop component update --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --props '{"grayscale":true}' --json
+cloop component remove --project-path /path/to/project --path "Canvas/Button" --type "cc.Sprite" --json
 ```
 
 ## Output
@@ -115,12 +115,12 @@ Returns JSON with:
 
 ## Related Commands
 
-- `cocos node` -- ノード操作（ノードの作成・更新・削除）
-- `cocos bridge-status` -- ブリッジ接続の確認
+- `cloop node` -- ノード操作（ノードの作成・更新・削除）
+- `cloop bridge-status` -- ブリッジ接続の確認
 
 ## Notes
 
 - `--type` は `cc.Sprite` でも `Sprite` でもどちらでも指定可能
 - `update` の `--props` は JSON 文字列。シェルのクォーティングに注意
 - `--index` は同一型のコンポーネントが複数ある場合に 0-based で指定する
-- bridge 接続が必要。接続状態は `cocos bridge-status` で確認できる
+- bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる
