@@ -61,7 +61,7 @@ describe('takeScreenshot', () => {
     it('正常キャプチャ: imagePath, width, height, fileSizeBytes, windowTitle が返る', async () => {
         const result = await takeScreenshot({ outputDirectory: tmpDir });
 
-        expect(result.imagePath).toMatch(/cocos-screenshot-\d+\.png$/);
+        expect(result.imagePath).toMatch(/cloop-screenshot-\d+\.png$/);
         expect(result.width).toBe(1920);
         expect(result.height).toBe(1080);
         expect(result.fileSizeBytes).toBe(Buffer.from('fake-png-data').length);

@@ -22,7 +22,7 @@ export async function executeSceneScript(params: Record<string, unknown>): Promi
 
     try {
         const raw = await Editor.Message.request('scene', 'execute-scene-script', {
-            name: 'cocos-cli-bridge',
+            name: 'cloop-bridge',
             method: 'executeCode',
             args: [code],
         });

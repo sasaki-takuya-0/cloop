@@ -4,7 +4,7 @@ import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
 
-const PROVIDER_ID = 'cocos-cli-mcp-provider';
+const PROVIDER_ID = 'cloop-mcp-provider';
 
 export async function activate(context: vscode.ExtensionContext, port?: number) {
     // 创建事件发射器，用于通知 MCP 服务器定义变化

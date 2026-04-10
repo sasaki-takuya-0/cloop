@@ -20,7 +20,7 @@
         "**/*.ts",
         "../src/**/*.d.ts",
         "../src/**/*.test.ts",
-        "../extensions/cocos-cli-bridge/src/**/*.ts"
+        "../extensions/cloop-bridge/src/**/*.ts"
     ],
     "exclude": [
         "fixtures/**"

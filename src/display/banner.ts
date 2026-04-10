@@ -152,11 +152,11 @@ ${version}
  */
 export function createStatusBar(projectPath?: string, mode: string = 'interactive'): string {
     const currentDir = projectPath || process.cwd();
-    const dirName = currentDir.split('/').pop() || 'cocos-cli';
+    const dirName = currentDir.split('/').pop() || 'cloop';
     const modeText = mode === 'interactive' ? 'interactive' : 'non-interactive';
 
     return `
 ${chalk.gray('─'.repeat(70))}
-${chalk.white(`~/code/${dirName}`)} ${chalk.gray('(' + modeText + ')')} ${chalk.gray('cocos-cli v1.0.0-alpha.2')}
+${chalk.white(`~/code/${dirName}`)} ${chalk.gray('(' + modeText + ')')} ${chalk.gray('cloop v1.0.0-alpha.2')}
 `;
 }

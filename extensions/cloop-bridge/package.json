@@ -1,7 +1,7 @@
 {
-  "name": "cocos-cli-bridge",
+  "name": "cloop-bridge",
   "version": "1.0.0",
-  "description": "TCP bridge server for cocos-cli",
+  "description": "TCP bridge server for cloop",
   "package_version": 2,
   "main": "./dist/main.js",
   "editor": ">=3.8.0",
@@ -15,7 +15,7 @@
     },
     "menu": [
       {
-        "path": "i18n:menu.extension/Cocos CLI Bridge",
+        "path": "i18n:menu.extension/cloop Bridge",
         "label": "Start Server",
         "message": "start-server"
       }

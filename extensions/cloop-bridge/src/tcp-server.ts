@@ -33,7 +33,7 @@ export class BridgeTcpServer {
             this.server.once('error', reject);
             this.server.listen(port, '127.0.0.1', () => {
                 this.server!.removeListener('error', reject);
-                console.log(`[cocos-cli-bridge] TCP server listening on 127.0.0.1:${port}`);
+                console.log(`[cloop-bridge] TCP server listening on 127.0.0.1:${port}`);
                 resolve();
             });
         });
@@ -47,7 +47,7 @@ export class BridgeTcpServer {
             }
             this.server.close(() => {
                 this.server = null;
-                console.log('[cocos-cli-bridge] TCP server stopped');
+                console.log('[cloop-bridge] TCP server stopped');
                 resolve();
             });
         });

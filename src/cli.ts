@@ -10,7 +10,7 @@ const program = new Command();
 
 // 全局配置
 program
-    .name('cocos')
+    .name('cloop')
     .description('Cocos CLI tool for project management and building')
     .version('0.0.1-alpha.19')
     .option('--debug', 'Enable debug mode')

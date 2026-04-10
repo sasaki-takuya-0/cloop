@@ -12,7 +12,7 @@ export interface InstallProjectExtensionResult {
 }
 
 export function getExtensionSourceRoot(): string {
-    return resolve(__dirname, '..', '..', 'extensions', 'cocos-cli-bridge');
+    return resolve(__dirname, '..', '..', 'extensions', 'cloop-bridge');
 }
 
 function normalizePath(path: string): string {
@@ -33,6 +33,13 @@ export function installProjectExtensionCopy(params: {
 
     mkdirSync(join(targetDir, '..'), { recursive: true });
 
+    // Remove legacy cocos-cli-bridge extension to prevent port conflicts
+    const legacyDir = join(targetDir, '..', 'cocos-cli-bridge');
+    const removedLegacy = existsSync(legacyDir);
+    if (removedLegacy) {
+        rmSync(legacyDir, { recursive: true, force: true });
+    }
+
     if (!existsSync(targetDir)) {
         cpSync(sourceDir, targetDir, {
             recursive: true,
@@ -43,7 +50,8 @@ export function installProjectExtensionCopy(params: {
             sourceDir,
             targetDir,
             changed: true,
-            message: 'Installed cocos-cli-bridge via copy',
+            message: 'Installed cloop-bridge via copy'
+                + (removedLegacy ? ' (removed legacy cocos-cli-bridge)' : ''),
         };
     }
 
@@ -58,14 +66,15 @@ export function installProjectExtensionCopy(params: {
         force: true,
     });
 
+    const base = stat.isSymbolicLink()
+        ? 'Replaced existing cloop-bridge symlink with copied files'
+        : 'Replaced existing cloop-bridge via copy';
     return {
         success: true,
         sourceDir,
         targetDir,
         changed: true,
-        message: stat.isSymbolicLink()
-            ? 'Replaced existing cocos-cli-bridge symlink with copied files'
-            : 'Replaced existing cocos-cli-bridge via copy',
+        message: base + (removedLegacy ? ' (removed legacy cocos-cli-bridge)' : ''),
     };
 }
 
@@ -73,9 +82,9 @@ export class InstallProjectExtensionCommand extends BaseCommand {
     register(): void {
         this.program
             .command('install-project-extension')
-            .description('Copy cocos-cli-bridge into a target Cocos project')
+            .description('Copy cloop-bridge into a target Cocos project')
             .requiredOption('--project-path <path>', 'Path to the target Cocos project')
-            .option('--source-path <path>', 'Source cocos-cli-bridge directory')
+            .option('--source-path <path>', 'Source cloop-bridge directory')
             .option('--force', 'Replace an existing target extension')
             .option('--json', 'Output result as JSON')
             .action((options: {
@@ -87,7 +96,7 @@ export class InstallProjectExtensionCommand extends BaseCommand {
                 try {
                     const projectPath = this.validateProjectPath(options.projectPath);
                     const sourceDir = normalizePath(options.sourcePath || getExtensionSourceRoot());
-                    const targetDir = join(projectPath, 'extensions', 'cocos-cli-bridge');
+                    const targetDir = join(projectPath, 'extensions', 'cloop-bridge');
                     const result = installProjectExtensionCopy({
                         sourceDir,
                         targetDir,

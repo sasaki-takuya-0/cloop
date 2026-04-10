@@ -162,7 +162,7 @@ export async function load(): Promise<void> {
     await server.start(port);
 
     portManager.writePortFile(port);
-    console.log(`[cocos-cli-bridge] Bridge ready on port ${port}`);
+    console.log(`[cloop-bridge] Bridge ready on port ${port}`);
 }
 
 export async function unload(): Promise<void> {
@@ -184,7 +184,7 @@ export async function unload(): Promise<void> {
 
 export async function startServer(): Promise<void> {
     if (server) {
-        console.log('[cocos-cli-bridge] Server is already running');
+        console.log('[cloop-bridge] Server is already running');
         return;
     }
     await load();

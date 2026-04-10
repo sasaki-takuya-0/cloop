@@ -27,9 +27,9 @@ export class RefreshProjectExtensionCommand extends BaseCommand {
     register(): void {
         this.program
             .command('refresh-project-extension')
-            .description('Build cocos-cli-bridge and copy it into a target Cocos project')
+            .description('Build cloop-bridge and copy it into a target Cocos project')
             .requiredOption('--project-path <path>', 'Path to the target Cocos project')
-            .option('--source-path <path>', 'Source cocos-cli-bridge directory')
+            .option('--source-path <path>', 'Source cloop-bridge directory')
             .option('--json', 'Output result as JSON')
             .action((options: {
                 projectPath: string;
@@ -40,8 +40,8 @@ export class RefreshProjectExtensionCommand extends BaseCommand {
                     const projectPath = this.validateProjectPath(options.projectPath);
                     const repoRoot = getRepoRoot();
                     const sourceDir = options.sourcePath || getExtensionSourceRoot();
-                    const targetDir = join(projectPath, 'extensions', 'cocos-cli-bridge');
-                    const buildCommand = 'npx tsc -p extensions/cocos-cli-bridge/tsconfig.json';
+                    const targetDir = join(projectPath, 'extensions', 'cloop-bridge');
+                    const buildCommand = 'npx tsc -p extensions/cloop-bridge/tsconfig.json';
 
                     execSync(buildCommand, {
                         cwd: repoRoot,
@@ -68,7 +68,7 @@ export class RefreshProjectExtensionCommand extends BaseCommand {
                         return;
                     }
 
-                    console.log(chalk.green('✓ Built cocos-cli-bridge and refreshed target project extension'));
+                    console.log(chalk.green('✓ Built cloop-bridge and refreshed target project extension'));
                     console.log(chalk.gray(`  Build: ${buildCommand}`));
                     console.log(chalk.gray(`  Source: ${install.sourceDir}`));
                     console.log(chalk.gray(`  Target: ${install.targetDir}`));

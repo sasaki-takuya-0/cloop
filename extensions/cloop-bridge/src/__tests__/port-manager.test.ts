@@ -45,7 +45,7 @@ describe('PortManager', () => {
         it('正しいJSON内容を出力する', () => {
             manager.writePortFile(19527);
 
-            const filePath = join(tmpDir, 'settings', 'cocos-cli-bridge.json');
+            const filePath = join(tmpDir, 'settings', 'cloop-bridge.json');
             const content = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
             expect(content.port).toBe(19527);
@@ -70,7 +70,7 @@ describe('PortManager', () => {
             manager.writePortFile(19527);
             manager.removePortFile();
 
-            const filePath = join(tmpDir, 'settings', 'cocos-cli-bridge.json');
+            const filePath = join(tmpDir, 'settings', 'cloop-bridge.json');
             const content = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 
             expect(content.isRunning).toBe(false);
@@ -84,7 +84,7 @@ describe('PortManager', () => {
         it('壊れたJSONでもエラーにならない', () => {
             const settingsDir = join(tmpDir, 'settings');
             fs.mkdirSync(settingsDir, { recursive: true });
-            fs.writeFileSync(join(settingsDir, 'cocos-cli-bridge.json'), '{broken', 'utf-8');
+            fs.writeFileSync(join(settingsDir, 'cloop-bridge.json'), '{broken', 'utf-8');
 
             expect(() => manager.removePortFile()).not.toThrow();
         });

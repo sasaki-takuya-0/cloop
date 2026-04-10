@@ -17,7 +17,7 @@ export async function executeSceneMethod(method: string, params: Record<string, 
 
     try {
         const raw = await Editor.Message.request('scene', 'execute-scene-script', {
-            name: 'cocos-cli-bridge',
+            name: 'cloop-bridge',
             method,
             args: [paramsJson],
         });

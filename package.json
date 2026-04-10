@@ -1,9 +1,9 @@
 {
-    "name": "cocos-cli",
+    "name": "cloop",
     "version": "0.0.1-alpha.19",
-    "displayName": "COCOS CLI",
+    "displayName": "cloop",
     "icon": "static/logo/logo.png",
-    "description": "COCOS CLI",
+    "description": "cloop - Cocos Creator CLI tool",
     "main": "dist/index.js",
     "engines": {
         "vscode": ">=1.107.1",
@@ -11,7 +11,7 @@
         "pink": ">=0.0.1.6"
     },
     "bin": {
-        "cocos": "./dist/cli.js"
+        "cloop": "./dist/cli.js"
     },
     "scripts": {
         "init": "node workflow/init.js",

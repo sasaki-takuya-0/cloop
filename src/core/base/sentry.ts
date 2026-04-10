@@ -95,7 +95,7 @@ class SentryInitializer {
 
             // 设置全局上下文
             Sentry.setContext('app', {
-                name: 'cocos-cli',
+                name: 'cloop',
                 version: process.env.npm_package_version || '1.0.0',
                 node_version: process.version,
                 platform: process.platform,

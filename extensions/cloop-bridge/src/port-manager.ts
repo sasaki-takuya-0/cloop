@@ -13,7 +13,7 @@ export class PortManager {
     private portFilePath: string;
 
     constructor(projectPath: string) {
-        this.portFilePath = path.join(projectPath, 'settings', 'cocos-cli-bridge.json');
+        this.portFilePath = path.join(projectPath, 'settings', 'cloop-bridge.json');
     }
 
     async allocatePort(preferredPort: number = 19527): Promise<number> {

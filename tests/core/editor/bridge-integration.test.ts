@@ -1,5 +1,5 @@
-import { BridgeTcpServer } from '../../../extensions/cocos-cli-bridge/src/tcp-server';
-import { ToolRegistry } from '../../../extensions/cocos-cli-bridge/src/tool-registry';
+import { BridgeTcpServer } from '../../../extensions/cloop-bridge/src/tcp-server';
+import { ToolRegistry } from '../../../extensions/cloop-bridge/src/tool-registry';
 import { sendBridgeRequest } from '../../../src/core/editor/bridge-client';
 
 describe('Bridge Integration (client ↔ server)', () => {

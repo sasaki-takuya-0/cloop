@@ -15,9 +15,9 @@ function getSkillSourceRoot(): string {
     return resolve(__dirname, '..', '..', '.claude', 'skills');
 }
 
-function listCocosSkillDirectories(sourceDir: string): string[] {
+function listCloopSkillDirectories(sourceDir: string): string[] {
     return readdirSync(sourceDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && entry.name.startsWith('cocos-'))
+        .filter((entry) => entry.isDirectory() && entry.name.startsWith('cloop-'))
         .map((entry) => entry.name)
         .sort();
 }
@@ -26,9 +26,9 @@ export class InstallProjectSkillsCommand extends BaseCommand {
     register(): void {
         this.program
             .command('install-project-skills')
-            .description('Copy cocos skill templates into a target Cocos project')
+            .description('Copy cloop skill templates into a target Cocos project')
             .requiredOption('--project-path <path>', 'Path to the target Cocos project')
-            .option('--clean', 'Remove existing cocos-* skill directories in the target project before install')
+            .option('--clean', 'Remove existing cloop-* skill directories in the target project before install')
             .option('--json', 'Output result as JSON')
             .action((options: {
                 projectPath: string;
@@ -46,15 +46,27 @@ export class InstallProjectSkillsCommand extends BaseCommand {
 
                     mkdirSync(targetDir, { recursive: true });
 
-                    const skillDirs = listCocosSkillDirectories(sourceDir);
+                    const skillDirs = listCloopSkillDirectories(sourceDir);
                     const removedSkills: string[] = [];
 
                     if (options.clean && existsSync(targetDir)) {
                         const targetEntries = readdirSync(targetDir, { withFileTypes: true })
-                            .filter((entry) => entry.isDirectory() && entry.name.startsWith('cocos-'))
+                            .filter((entry) => entry.isDirectory() &&
+                                (entry.name.startsWith('cloop-') || entry.name.startsWith('cocos-')))
                             .map((entry) => entry.name);
 
                         for (const skillName of targetEntries) {
+                            rmSync(join(targetDir, skillName), { recursive: true, force: true });
+                            removedSkills.push(skillName);
+                        }
+                    }
+
+                    // Always remove legacy cocos-* skills (even without --clean)
+                    if (!options.clean && existsSync(targetDir)) {
+                        const legacyEntries = readdirSync(targetDir, { withFileTypes: true })
+                            .filter((entry) => entry.isDirectory() && entry.name.startsWith('cocos-'))
+                            .map((entry) => entry.name);
+                        for (const skillName of legacyEntries) {
                             rmSync(join(targetDir, skillName), { recursive: true, force: true });
                             removedSkills.push(skillName);
                         }
@@ -80,7 +92,7 @@ export class InstallProjectSkillsCommand extends BaseCommand {
                         return;
                     }
 
-                    console.log(chalk.green(`✓ Installed ${skillDirs.length} cocos skill(s) into ${targetDir}`));
+                    console.log(chalk.green(`✓ Installed ${skillDirs.length} cloop skill(s) into ${targetDir}`));
                     if (removedSkills.length > 0) {
                         console.log(chalk.gray(`• Removed stale skills: ${removedSkills.join(', ')}`));
                     }

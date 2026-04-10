@@ -1,5 +1,5 @@
-import { BridgeTcpServer } from '../../../extensions/cocos-cli-bridge/src/tcp-server';
-import { ToolRegistry } from '../../../extensions/cocos-cli-bridge/src/tool-registry';
+import { BridgeTcpServer } from '../../../extensions/cloop-bridge/src/tcp-server';
+import { ToolRegistry } from '../../../extensions/cloop-bridge/src/tool-registry';
 import { sendBridgeRequest } from '../../../src/core/editor/bridge-client';
 
 // electron モック
@@ -44,7 +44,7 @@ jest.mock('electron', () => ({
     },
 }), { virtual: true });
 
-import { getMenuItems, executeMenuItem } from '../../../extensions/cocos-cli-bridge/src/tools/menu-items';
+import { getMenuItems, executeMenuItem } from '../../../extensions/cloop-bridge/src/tools/menu-items';
 
 describe('Menu Items Bridge Integration (client ↔ server)', () => {
     let registry: ToolRegistry;

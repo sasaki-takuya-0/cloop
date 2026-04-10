@@ -26,7 +26,7 @@ function parseArgs(cb) {
 
     program
         .name('release')
-        .description('Cocos CLI release tool')
+        .description('Cloop CLI release tool')
         .version('1.0.0')
         .option('--nodejs', 'Create Node.js release package')
         .option('--electron', 'Create Electron release package')
@@ -123,7 +123,7 @@ function generateReleaseDirectoryName(type, version) {
                      now.getHours().toString().padStart(2, '0');
 
     if (type === 'nodejs') {
-        storeReleaseDirName[type] = `cocos-cli-${platformSuffix}-${timestamp}-${version}`;
+        storeReleaseDirName[type] = `cloop-${platformSuffix}-${timestamp}-${version}`;
     } else if (type === 'electron') {
         storeReleaseDirName[type] = `cocos-sdk-${platformSuffix}-${timestamp}-${version}`;
     } else {

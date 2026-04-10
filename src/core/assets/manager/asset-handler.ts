@@ -96,7 +96,7 @@ class AssetHandlerManager {
 
     async init() {
         const { assetHandlerInfos } = await import('../../assets/asset-handler/config');
-        this.register('cocos-cli', assetHandlerInfos, true);
+        this.register('cloop', assetHandlerInfos, true);
         AssetHandlerManager.createTemplateRoot = await assetConfig.getProject('createTemplateRoot');
         const { compileEffect, startAutoGenEffectBin, getEffectBinPath } = await import('../asset-handler');
         this.compileEffect = compileEffect;

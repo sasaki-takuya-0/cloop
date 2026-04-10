@@ -33,7 +33,7 @@ function saveCapture(
     }
 
     const timestamp = Date.now();
-    const filename = `cocos-screenshot-${timestamp}.png`;
+    const filename = `cloop-screenshot-${timestamp}.png`;
     const imagePath = path.join(outputDir, filename);
 
     const pngBuffer: Buffer = finalImage.toPNG();

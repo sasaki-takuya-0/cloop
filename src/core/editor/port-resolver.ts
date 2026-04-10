@@ -14,7 +14,7 @@ export interface ResolvedPort {
 }
 
 export function resolvePort(projectPath: string): ResolvedPort {
-    const filePath = join(projectPath, 'settings', 'cocos-cli-bridge.json');
+    const filePath = join(projectPath, 'settings', 'cloop-bridge.json');
 
     if (!existsSync(filePath)) {
         throw new Error('拡張がインストールされていないか、Cocos Creatorが起動していません');

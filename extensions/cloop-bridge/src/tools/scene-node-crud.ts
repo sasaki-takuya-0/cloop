@@ -8,7 +8,7 @@ declare const Editor: {
 
 async function executeSceneCode(code: string): Promise<{ success: boolean; result?: string; error?: string }> {
     const raw = await Editor.Message.request('scene', 'execute-scene-script', {
-        name: 'cocos-cli-bridge',
+        name: 'cloop-bridge',
         method: 'executeCode',
         args: [code],
     });

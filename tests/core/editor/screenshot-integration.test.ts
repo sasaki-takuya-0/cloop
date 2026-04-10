@@ -1,8 +1,8 @@
 import * as os from 'os';
 import * as path from 'path';
 import * as fs from 'fs';
-import { BridgeTcpServer } from '../../../extensions/cocos-cli-bridge/src/tcp-server';
-import { ToolRegistry } from '../../../extensions/cocos-cli-bridge/src/tool-registry';
+import { BridgeTcpServer } from '../../../extensions/cloop-bridge/src/tcp-server';
+import { ToolRegistry } from '../../../extensions/cloop-bridge/src/tool-registry';
 import { sendBridgeRequest } from '../../../src/core/editor/bridge-client';
 
 // electron モック
@@ -36,7 +36,7 @@ jest.mock('electron', () => ({
 }), { virtual: true });
 
 // takeScreenshot は electron モック後に import
-import { createTakeScreenshot } from '../../../extensions/cocos-cli-bridge/src/tools/screenshot';
+import { createTakeScreenshot } from '../../../extensions/cloop-bridge/src/tools/screenshot';
 
 describe('Screenshot Bridge Integration (client ↔ server)', () => {
     let registry: ToolRegistry;
@@ -83,7 +83,7 @@ describe('Screenshot Bridge Integration (client ↔ server)', () => {
         });
 
         expect(res.success).toBe(true);
-        expect(res.data?.imagePath).toMatch(/cocos-screenshot-\d+\.png$/);
+        expect(res.data?.imagePath).toMatch(/cloop-screenshot-\d+\.png$/);
         expect(res.data?.width).toBe(1920);
         expect(res.data?.height).toBe(1080);
         expect(res.data?.windowTitle).toBe('Cocos Creator - TestProject');

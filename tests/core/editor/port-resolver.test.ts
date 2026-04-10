@@ -18,7 +18,7 @@ describe('resolvePort', () => {
         const settingsDir = join(tmpDir, 'settings');
         mkdirSync(settingsDir, { recursive: true });
         writeFileSync(
-            join(settingsDir, 'cocos-cli-bridge.json'),
+            join(settingsDir, 'cloop-bridge.json'),
             JSON.stringify(content),
             'utf-8',
         );
@@ -52,7 +52,7 @@ describe('resolvePort', () => {
     it('壊れたJSONでSyntaxError', () => {
         const settingsDir = join(tmpDir, 'settings');
         mkdirSync(settingsDir, { recursive: true });
-        writeFileSync(join(settingsDir, 'cocos-cli-bridge.json'), '{broken json', 'utf-8');
+        writeFileSync(join(settingsDir, 'cloop-bridge.json'), '{broken json', 'utf-8');
 
         expect(() => resolvePort(tmpDir)).toThrow(SyntaxError);
     });

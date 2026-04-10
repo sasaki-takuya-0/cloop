@@ -121,7 +121,7 @@ export class NewConsole {
                         target: 'pino-transport-rotating-file',
                         options: {
                             dir: this.logDest,
-                            filename: 'cocos',
+                            filename: 'cloop',
                             enabled: true,
                             size: '1M',
                             interval: '1d',
