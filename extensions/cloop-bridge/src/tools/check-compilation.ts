@@ -21,11 +21,28 @@ interface CheckCompilationResult {
 
 const DIAGNOSTIC_RE = /^(.+)\((\d+),(\d+)\):\s+(error|warning)\s+(TS\d+):\s+(.+)$/;
 
+/** File-path patterns to exclude from diagnostics.
+ *  These always produce noise unrelated to project code:
+ *  - Cocos Creator engine .d.ts (tsc version mismatch with bundled types)
+ *  - cloop-bridge extension internals / test files
+ *  - _Export auto-generated files */
+const IGNORE_PATH_PATTERNS: RegExp[] = [
+    /CocosCreator\.app/,
+    /\/engine\//,
+    /extensions\/cloop-bridge\//,
+    /\/_Export\//,
+];
+
+function isIgnoredDiagnostic(filePath: string): boolean {
+    return IGNORE_PATH_PATTERNS.some(re => re.test(filePath));
+}
+
 function parseDiagnostics(output: string): CompilationDiagnostic[] {
     const diagnostics: CompilationDiagnostic[] = [];
     for (const line of output.split('\n')) {
         const m = DIAGNOSTIC_RE.exec(line.trim());
         if (m) {
+            if (isIgnoredDiagnostic(m[1])) continue;
             diagnostics.push({
                 file: m[1],
                 line: parseInt(m[2], 10),
