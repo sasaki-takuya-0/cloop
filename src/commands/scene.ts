@@ -34,7 +34,19 @@ export class SceneCommand extends BaseCommand {
         this.registerSimple(sceneCmd, 'close', 'Close current scene/prefab', 'scene-close', { discardCurrentBefore: true });
         this.registerSimple(sceneCmd, 'save', 'Save current scene/prefab', 'scene-save');
         this.registerSimple(sceneCmd, 'create', 'Create a new empty scene', 'scene-create', { discardCurrentBefore: true });
-        this.registerSimple(sceneCmd, 'reload', 'Reload current scene/prefab', 'scene-reload', { discardCurrentBefore: true });
+        sceneCmd
+            .command('reload')
+            .description('Reload current scene/prefab')
+            .requiredOption('--project-path <path>', 'Path to the Cocos project')
+            .option('--from-disk', 'Reload from disk (discard in-memory changes and re-read file)')
+            .option('--skip-discard', 'Skip discarding current unsaved scene/prefab changes before reloading')
+            .option('--json', 'Output result as JSON')
+            .action(async (options: { projectPath: string; fromDisk?: boolean; skipDiscard?: boolean; json?: boolean }) => {
+                await this.executeSceneTool('scene-reload', options.projectPath, { fromDisk: options.fromDisk ?? false }, options.json, {
+                    discardCurrentBefore: true,
+                    skipDiscard: options.skipDiscard,
+                });
+            });
 
         sceneCmd
             .command('open')

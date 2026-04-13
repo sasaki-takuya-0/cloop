@@ -98,6 +98,7 @@ cloop scene reload --project-path <path> [options]
 
 | Option | Description |
 |--------|-------------|
+| `--from-disk` | ディスクからシーンを再読み込みする（キャッシュをクリアしてファイルから再ロード） |
 | `--skip-discard` | 未保存変更がある場合に操作を中止する（デフォルトでは自動破棄） |
 
 ## Examples
@@ -109,6 +110,7 @@ cloop scene save --project-path /path/to/project --json
 cloop scene close --project-path /path/to/project --json
 cloop scene create --project-path /path/to/project --json
 cloop scene reload --project-path /path/to/project --json
+cloop scene reload --project-path /path/to/project --from-disk --json
 ```
 
 ## Output
@@ -126,6 +128,7 @@ Returns JSON with:
 
 ## Notes
 
+- `reload` はデフォルトで `soft-reload`（メモリ上のシーンを再描画）。`--from-disk` を指定するとキャッシュをクリアしてディスクからシーンファイルを再読み込みする
 - `open`, `close`, `create`, `reload` はデフォルトで現在の未保存変更を自動的に破棄してから操作を実行する
 - `--skip-discard` を指定すると、未保存変更がある場合に操作を中止する（保存ダイアログのリスクを許容する場合に使用）
 - `save` と `query-current` は未保存変更の破棄処理を行わない

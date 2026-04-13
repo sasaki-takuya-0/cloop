@@ -35,7 +35,18 @@ export async function sceneOpen(params: Record<string, unknown>): Promise<SceneR
     if (!url || typeof url !== 'string') {
         throw new Error('Required parameter "url" is missing or not a string.');
     }
-    return sceneRequest('open-scene', url);
+
+    // db:// URL → UUID に解決（open-scene はUUIDを期待する）
+    let sceneId = url;
+    if (url.startsWith('db://')) {
+        const info = await Editor.Message.request('asset-db', 'query-asset-info', url);
+        if (!info) {
+            return { success: false, error: `Asset not found: ${url}`, durationMs: 0 };
+        }
+        sceneId = (info as any).uuid;
+    }
+
+    return sceneRequest('open-scene', sceneId);
 }
 
 export async function sceneClose(_params: Record<string, unknown>): Promise<SceneResult> {
@@ -90,6 +101,29 @@ export async function sceneCreate(_params: Record<string, unknown>): Promise<Sce
     }
 }
 
-export async function sceneReload(_params: Record<string, unknown>): Promise<SceneResult> {
-    return sceneRequest('soft-reload');
+export async function sceneReload(params: Record<string, unknown>): Promise<SceneResult> {
+    const fromDisk = params.fromDisk === true;
+
+    if (!fromDisk) {
+        return sceneRequest('soft-reload');
+    }
+
+    // fromDisk: キャッシュをクリアしてディスクから再読み込み
+    const startTime = Date.now();
+    try {
+        const current = await Editor.Message.request('scene', 'query-current-scene');
+        if (!current) {
+            return {
+                success: true,
+                data: { reloaded: false, reason: 'No scene is currently open' },
+                durationMs: Date.now() - startTime,
+            };
+        }
+
+        await Editor.Message.request('scene', 'clear-scene-cache', current);
+        // open-scene は fire-and-forget なのでタイムアウト付きで待つ
+        return sceneRequest('open-scene', current);
+    } catch (err: any) {
+        return { success: false, error: err.message || String(err), durationMs: Date.now() - startTime };
+    }
 }

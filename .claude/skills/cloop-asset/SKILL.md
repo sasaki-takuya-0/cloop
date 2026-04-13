@@ -152,7 +152,7 @@ cloop asset move --project-path <path> --source <url> --target <url>
 ### Subcommand: import
 
 ```bash
-cloop asset import --project-path <path> --source <filepath> --target <url>
+cloop asset import --project-path <path> --source <filepath> --target <url> [options]
 ```
 
 #### Parameters
@@ -161,6 +161,7 @@ cloop asset import --project-path <path> --source <filepath> --target <url>
 |--------|-------------|
 | `--source <filepath>` | Source file path on disk (required) |
 | `--target <url>` | Target asset URL (required, e.g. `db://assets/textures/bg.png`) |
+| `--type <type>` | 画像タイプ（`sprite-frame`, `texture`, `normal-map`）。指定時はインポート後に `userData.type` を設定し reimport する |
 
 ### Subcommand: reimport
 

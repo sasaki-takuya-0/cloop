@@ -60,7 +60,8 @@ export class AssetCommand extends BaseCommand {
         });
         this.registerAssetCrudCommand(assetCmd, 'import', 'Import an external file as asset', 'assets-import', {
             required: [['--source <filepath>', 'Source file path'], ['--target <url>', 'Target asset URL']],
-            buildParams: (opts: any) => ({ sourcePath: opts.source, targetUrl: opts.target }),
+            optional: [['--type <type>', 'Image type (sprite-frame, texture, normal-map)']],
+            buildParams: (opts: any) => ({ sourcePath: opts.source, targetUrl: opts.target, type: opts.type }),
         });
         this.registerAssetCrudCommand(assetCmd, 'reimport', 'Reimport an asset', 'assets-reimport', {
             required: [['--url <url>', 'Asset URL (db://assets/...)']],
