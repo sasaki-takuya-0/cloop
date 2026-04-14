@@ -10,7 +10,7 @@ import { createExecuteScript } from './tools/execute-script';
 import { executeSceneScript } from './tools/execute-scene-script';
 import { sceneQueryNode } from './tools/scene-query-node';
 import { assetQueryInfo } from './tools/asset-query-info';
-import { sceneQueryCurrent, sceneOpen, sceneClose, sceneSave, sceneDiscardCurrentChanges, sceneCreate, sceneReload } from './tools/scene-tools';
+import { sceneQueryCurrent, sceneOpen, sceneClose, sceneSave, sceneDiscardCurrentChanges, sceneCreate, sceneReload, scenePrefabOpen } from './tools/scene-tools';
 import { assetQueryMeta, assetQueryUuid, assetQueryPath } from './tools/asset-tools';
 import { sceneCreateNodeByType, sceneCreateNodeByAsset, sceneUpdateNode, sceneDeleteNode } from './tools/scene-node-crud';
 import { sceneQueryComponent, sceneAddComponent, sceneRemoveComponent, sceneUpdateComponent, sceneListComponentTypes } from './tools/scene-component';
@@ -104,6 +104,7 @@ function registerBuiltinTools(reg: ToolRegistry, projectPath: string, logBuf: Lo
     reg.register('scene-discard-current-changes', 'Discard unsaved changes in the current scene/prefab', sceneDiscardCurrentChanges);
     reg.register('scene-create', 'Create a new empty scene', sceneCreate);
     reg.register('scene-reload', 'Reload current scene/prefab', sceneReload);
+    reg.register('scene-prefab-open', 'Open a prefab for editing', scenePrefabOpen);
     reg.register('assets-query-asset-meta', 'Query asset meta by URL/UUID/path', assetQueryMeta);
     reg.register('assets-query-uuid', 'Query UUID by URL or path', assetQueryUuid);
     reg.register('assets-query-path', 'Query file path by URL or UUID', assetQueryPath);
