@@ -1,6 +1,6 @@
 ---
 name: cloop-prefab
-description: "Manage prefabs in Cocos Creator. Use when: querying prefab info, creating/applying/reverting/unpacking prefabs. Key subcommands: query-info, create, apply, revert, unpack."
+description: "Manage prefabs in Cocos Creator. Use when: querying prefab info, opening/creating/applying/reverting/unpacking prefabs. Key subcommands: open, query-info, create, apply, revert, unpack."
 ---
 
 # cloop prefab
@@ -17,6 +17,7 @@ cloop prefab <subcommand> [options]
 
 | Subcommand | Description |
 |------------|-------------|
+| `open` | Open a prefab for editing |
 | `query-info` | Query prefab info for a node |
 | `create` | Create a prefab asset from a node |
 | `apply` | Apply prefab changes |
@@ -29,6 +30,19 @@ cloop prefab <subcommand> [options]
 |--------|-------------|
 | `--project-path <path>` | Target Cocos Creator project (required). Absolute paths as-is, relative paths resolved from cwd. Bridge port is auto-resolved from `settings/cloop-bridge.json`. |
 | `--json` | Output result as JSON |
+
+### Subcommand: open
+
+```bash
+cloop prefab open --project-path <path> --url <url> [options]
+```
+
+#### Parameters
+
+| Option | Description |
+|--------|-------------|
+| `--url <url>` | Prefab URL (required, e.g. `db://assets/prefabs/Item.prefab`) or UUID |
+| `--skip-discard` | 未保存変更がある場合に操作を中止する（デフォルトでは自動破棄） |
 
 ### Subcommand: query-info
 
@@ -95,6 +109,7 @@ cloop prefab unpack --project-path <path> --path <nodePath> [options]
 ## Examples
 
 ```bash
+cloop prefab open --project-path /path/to/project --url "db://assets/prefabs/Item.prefab" --json
 cloop prefab query-info --project-path /path/to/project --path "Canvas/Item" --json
 cloop prefab create --project-path /path/to/project --node-path "Canvas/Item" --save-path "db://assets/Item.prefab" --json
 cloop prefab apply --project-path /path/to/project --path "Canvas/Item" --json
@@ -117,6 +132,8 @@ Returns JSON with:
 
 ## Notes
 
+- `open` は Prefab を編集モードで開く。`scene open` に `.prefab` を渡すと連鎖障害が発生するため、Prefab は必ずこのコマンドで開くこと
+- `open` 後は `cloop node query` / `cloop component query` で Prefab 内のノード・コンポーネントを操作できる
 - `create` は作成された Prefab アセットの UUID を返す
 - `apply`, `revert`, `unpack` は Prefab インスタンスの node path が必要
 - 3.8.3 では scene message ではなく `cce.Prefab` を scene script から直接呼び出す実装になっている

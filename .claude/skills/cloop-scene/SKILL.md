@@ -18,7 +18,7 @@ cloop scene <subcommand> [options]
 | Subcommand | Description |
 |------------|-------------|
 | `query-current` | Query the current opened scene or prefab |
-| `open` | Open a scene or prefab by URL or UUID |
+| `open` | Open a scene by URL or UUID (prefab は `cloop prefab open` を使用) |
 | `close` | Close the current scene or prefab |
 | `save` | Save the current scene or prefab |
 | `create` | Create a new empty scene |
@@ -132,4 +132,5 @@ Returns JSON with:
 - `open`, `close`, `create`, `reload` はデフォルトで現在の未保存変更を自動的に破棄してから操作を実行する
 - `--skip-discard` を指定すると、未保存変更がある場合に操作を中止する（保存ダイアログのリスクを許容する場合に使用）
 - `save` と `query-current` は未保存変更の破棄処理を行わない
+- `open` に `.prefab` URL/UUID を渡すとエラーになる。Prefab を開くには `cloop prefab open` を使うこと（`scene open` で Prefab を開くと連鎖障害が発生するため）
 - bridge 接続が必要。接続状態は `cloop bridge-status` で確認できる
