@@ -36,17 +36,88 @@ export async function sceneOpen(params: Record<string, unknown>): Promise<SceneR
         throw new Error('Required parameter "url" is missing or not a string.');
     }
 
+    const startTime = Date.now();
+
     // db:// URL → UUID に解決（open-scene はUUIDを期待する）
     let sceneId = url;
+    let assetUrl = url;
     if (url.startsWith('db://')) {
         const info = await Editor.Message.request('asset-db', 'query-asset-info', url);
         if (!info) {
-            return { success: false, error: `Asset not found: ${url}`, durationMs: 0 };
+            return { success: false, error: `Asset not found: ${url}`, durationMs: Date.now() - startTime };
         }
         sceneId = (info as any).uuid;
+        assetUrl = (info as any).url || url;
+    } else {
+        // UUID入力の場合、URLを逆引きして拡張子チェック
+        const resolvedUrl = await Editor.Message.request('asset-db', 'query-url', url);
+        if (resolvedUrl && typeof resolvedUrl === 'string') {
+            assetUrl = resolvedUrl;
+        }
+    }
+
+    // Prefabはopen-sceneで開くと連鎖障害が発生するためブロック
+    if (assetUrl.endsWith('.prefab')) {
+        return {
+            success: false,
+            error: `Cannot open prefab with scene-open. Use "prefab open" command instead: ${url}`,
+            durationMs: Date.now() - startTime,
+        };
     }
 
     return sceneRequest('open-scene', sceneId);
+}
+
+export async function scenePrefabOpen(params: Record<string, unknown>): Promise<SceneResult> {
+    const url = params.url as string;
+    if (!url || typeof url !== 'string') {
+        throw new Error('Required parameter "url" is missing or not a string.');
+    }
+
+    const startTime = Date.now();
+
+    // URLまたはUUIDからアセット情報を取得
+    let assetUrl = url;
+    if (!url.startsWith('db://')) {
+        // UUID入力 → URL解決
+        const resolvedUrl = await Editor.Message.request('asset-db', 'query-url', url);
+        if (!resolvedUrl || typeof resolvedUrl !== 'string') {
+            return { success: false, error: `Asset not found for UUID: ${url}`, durationMs: Date.now() - startTime };
+        }
+        assetUrl = resolvedUrl;
+    } else {
+        // URL入力 → 存在確認
+        const info = await Editor.Message.request('asset-db', 'query-asset-info', url);
+        if (!info) {
+            return { success: false, error: `Asset not found: ${url}`, durationMs: Date.now() - startTime };
+        }
+    }
+
+    // Prefabであることを確認
+    if (!assetUrl.endsWith('.prefab')) {
+        return {
+            success: false,
+            error: `Asset is not a prefab: ${assetUrl}. Use "scene open" for scene files.`,
+            durationMs: Date.now() - startTime,
+        };
+    }
+
+    // open-assetでPrefabを開く（ダブルクリック相当）
+    try {
+        const REQUEST_TIMEOUT = 15000;
+        const timeoutPromise = new Promise<undefined>((resolve) => setTimeout(() => resolve(undefined), REQUEST_TIMEOUT));
+        const result = await Promise.race([
+            Editor.Message.request('asset-db', 'open-asset', assetUrl),
+            timeoutPromise,
+        ]);
+        return {
+            success: true,
+            data: { opened: assetUrl, result: result ?? null },
+            durationMs: Date.now() - startTime,
+        };
+    } catch (err: any) {
+        return { success: false, error: err.message || String(err), durationMs: Date.now() - startTime };
+    }
 }
 
 export async function sceneClose(_params: Record<string, unknown>): Promise<SceneResult> {
