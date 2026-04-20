@@ -26,7 +26,7 @@ function saveCapture(
         finalImage = nativeImage.resize({ width: newWidth, height: newHeight });
     }
 
-    const defaultDir = projectPath ? path.join(projectPath, 'screenshots') : require('os').tmpdir();
+    const defaultDir = projectPath ? path.join(projectPath, '.cloop', 'screenshots') : require('os').tmpdir();
     const outputDir = outputDirectory || defaultDir;
     if (!fs.existsSync(outputDir)) {
         fs.mkdirSync(outputDir, { recursive: true });

@@ -6,9 +6,10 @@ declare const Editor: {
     };
 };
 
-function isAssetUuid(value: unknown): boolean {
+function isUuidLike(value: unknown): boolean {
     if (typeof value !== 'string') return false;
-    return /^[0-9a-f]{8}-[0-9a-f]{4}/i.test(value) || /^[0-9a-f-]+@[0-9a-f]+$/i.test(value);
+    // 標準UUID形式 (8-4-...) or subID形式 (...@...) or Cocos圧縮UUID (22-23文字のbase64)
+    return /^[0-9a-f]{8}-[0-9a-f]{4}/i.test(value) || /^[0-9a-f-]+@[0-9a-f]+$/i.test(value) || /^[A-Za-z0-9+/]{22,23}$/.test(value);
 }
 
 async function executeSceneCode(code: string): Promise<{ success: boolean; result?: string; error?: string }> {
@@ -64,12 +65,12 @@ export async function sceneUpdateComponent(params: Record<string, unknown>): Pro
     const properties = params.properties as Record<string, unknown>;
     if (!properties || typeof properties !== 'object') throw new Error('Required parameter "properties" is missing or not an object.');
 
-    // UUID文字列（アセット参照）を通常プロパティから分離
+    // UUID文字列（Node参照・アセット参照）を通常プロパティから分離
     const normalProps: Record<string, unknown> = {};
-    const assetRefProps: Record<string, string> = {};
+    const uuidRefProps: Record<string, string> = {};
     for (const [key, value] of Object.entries(properties)) {
-        if (isAssetUuid(value)) {
-            assetRefProps[key] = value as string;
+        if (isUuidLike(value)) {
+            uuidRefProps[key] = value as string;
         } else {
             normalProps[key] = value;
         }
@@ -91,16 +92,16 @@ export async function sceneUpdateComponent(params: Record<string, unknown>): Pro
         result = { success: true, durationMs: 0 };
     }
 
-    // アセット参照プロパティを executeCode + polling で設定
-    if (Object.keys(assetRefProps).length > 0) {
+    // UUID参照プロパティ（Node参照・アセット参照）を executeCode + polling で設定
+    if (Object.keys(uuidRefProps).length > 0) {
         const taskId = `_cloop_comp_${Date.now()}`;
         // エスケープ: パス内の特殊文字
         const escapedPath = path.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const escapedType = componentType.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         const indexExpr = params.index !== undefined && params.index !== null ? `${params.index}` : 'null';
 
-        // 全アセット参照をまとめてロード・代入するコードを生成
-        const assignments = Object.entries(assetRefProps).map(([key, uuid]) => {
+        // 全UUID参照をまとめて解決・代入するコードを生成
+        const assignments = Object.entries(uuidRefProps).map(([key, uuid]) => {
             const escapedKey = key.replace(/'/g, "\\'");
             const escapedUuid = uuid.replace(/'/g, "\\'");
             return `{ key: '${escapedKey}', uuid: '${escapedUuid}' }`;
@@ -156,25 +157,45 @@ export async function sceneUpdateComponent(params: Record<string, unknown>): Pro
             var pending = refs.length;
             var errors = [];
 
+            function findByUuid(n, uuid) {
+                if (n.uuid === uuid || n._id === uuid) return n;
+                var ch = n.children || [];
+                for (var i = 0; i < ch.length; i++) {
+                    var f = findByUuid(ch[i], uuid);
+                    if (f) return f;
+                }
+                return null;
+            }
+
+            function checkDone() {
+                if (pending <= 0) {
+                    cce.Engine.repaintInEditMode();
+                    globalThis.${taskId} = errors.length > 0
+                        ? { status: 'error', error: errors.join('; ') }
+                        : { status: 'done' };
+                }
+            }
+
             for (var ref of refs) {
-                (function(r) {
-                    cc.assetManager.loadAny(r.uuid, function(err, asset) {
-                        if (err) {
-                            errors.push(r.key + ': ' + (err.message || String(err)));
-                        } else {
-                            comp[r.key] = asset;
-                        }
-                        pending--;
-                        if (pending <= 0) {
-                            cce.Engine.repaintInEditMode();
-                            if (errors.length > 0) {
-                                globalThis.${taskId} = { status: 'error', error: errors.join('; ') };
+                // シーンツリーからNode検索: 見つかればNode参照、見つからなければAssetとしてロード
+                var targetNode = findByUuid(root, ref.uuid);
+                if (targetNode) {
+                    comp[ref.key] = targetNode;
+                    pending--;
+                    checkDone();
+                } else {
+                    (function(r) {
+                        cc.assetManager.loadAny(r.uuid, function(err, asset) {
+                            if (err) {
+                                errors.push(r.key + ': ' + (err.message || String(err)));
                             } else {
-                                globalThis.${taskId} = { status: 'done' };
+                                comp[r.key] = asset;
                             }
-                        }
-                    });
-                })(ref);
+                            pending--;
+                            checkDone();
+                        });
+                    })(ref);
+                }
             }
             return { started: true, count: refs.length };
         `;
