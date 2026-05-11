@@ -99,11 +99,13 @@ export function getMigrationList(): IMigrationTarget[] {
             if (!oldConfig || !oldConfig.modules) {
                 return;
             }
-            const configKeys = Object.keys(oldConfig.modules.configs);
-            if (configKeys.length > 0) {
-                configKeys.forEach(key => {
-                    delete oldConfig.modules.configs[key].cache;
-                });
+            if (oldConfig.modules.configs) {
+                const configKeys = Object.keys(oldConfig.modules.configs);
+                if (configKeys.length > 0) {
+                    configKeys.forEach(key => {
+                        delete oldConfig.modules.configs[key].cache;
+                    });
+                }
             }
             const res: any = {};
             if (oldConfig.macroConfig) {
