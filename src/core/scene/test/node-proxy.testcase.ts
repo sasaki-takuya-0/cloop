@@ -3,6 +3,7 @@ import {
     type ICreateByNodeTypeParams,
     type IDeleteNodeParams,
     type IQueryNodeParams,
+    type IQueryNodeTreeParams,
     type IUpdateNodeParams,
     type INode,
     NodeType,
@@ -370,9 +371,9 @@ describe('Node Proxy 测试', () => {
                         }
                     }
                     if (nodeType == NodeType.PAGE_VIEW) {
-                        expect(createdNode?.components?.at(0)?.path).toBe('Canvas/pageView/cc.UITransform_1');
-                        expect(createdNode?.components?.at(1)?.path).toBe('Canvas/pageView/cc.Sprite_1');
-                        expect(createdNode?.components?.at(2)?.path).toBe('Canvas/pageView/cc.PageView_1');
+                        expect(createdNode?.components?.at(0)?.path).toBe('Canvas/pageView/cc.UITransform');
+                        expect(createdNode?.components?.at(1)?.path).toBe('Canvas/pageView/cc.Sprite');
+                        expect(createdNode?.components?.at(2)?.path).toBe('Canvas/pageView/cc.PageView');
                     }
                     if (nodeType == NodeType.TERRAIN) {
                         expect(Array.isArray(createdNode?.children)).toBe(true);
@@ -385,6 +386,187 @@ describe('Node Proxy 测试', () => {
                 }
             };
 
+        });
+    });
+
+    describe('7. queryNodeTree - 查询节点树', () => {
+        it('queryNodeTree - 查询整棵场景树', async () => {
+            const params: IQueryNodeTreeParams = {};
+            const tree = await NodeProxy.queryNodeTree(params);
+            expect(tree).toBeDefined();
+            expect(tree).not.toBeNull();
+            expect(tree!.isScene).toBe(true);
+            expect(tree!.name).toBeDefined();
+            expect(Array.isArray(tree!.children)).toBe(true);
+            expect(Array.isArray(tree!.components)).toBe(true);
+        });
+
+        it('queryNodeTree - 返回的节点包含必要字段', async () => {
+            const tree = await NodeProxy.queryNodeTree({});
+            expect(tree).not.toBeNull();
+
+            const checkFields = (item: typeof tree) => {
+                if (!item) return;
+                expect(typeof item.name).toBe('string');
+                expect(typeof item.active).toBe('boolean');
+                expect(typeof item.locked).toBe('boolean');
+                expect(typeof item.type).toBe('string');
+                expect(typeof item.path).toBe('string');
+                expect(typeof item.isScene).toBe('boolean');
+                expect(typeof item.readonly).toBe('boolean');
+                expect(typeof item.parent).toBe('string');
+                expect(item.prefab).toBeDefined();
+                expect(Array.isArray(item.children)).toBe(true);
+                expect(Array.isArray(item.components)).toBe(true);
+            };
+            checkFields(tree);
+            if (tree!.children.length > 0) {
+                checkFields(tree!.children[0]);
+            }
+        });
+
+        it('queryNodeTree - 通过 path 查询子树', async () => {
+            // 先创建一个节点用于查询
+            const createParams: ICreateByNodeTypeParams = {
+                path: '/',
+                name: 'TreeTestNode',
+                nodeType: NodeType.EMPTY,
+            };
+            const created = await NodeProxy.createNodeByType(createParams);
+            expect(created).toBeDefined();
+
+            const params: IQueryNodeTreeParams = { path: created!.path };
+            const subtree = await NodeProxy.queryNodeTree(params);
+            expect(subtree).not.toBeNull();
+            expect(subtree!.name).toBe('TreeTestNode');
+            expect(subtree!.isScene).toBe(false);
+
+            // 清理
+            await NodeProxy.deleteNode({ path: created!.path, keepWorldTransform: false });
+        });
+
+        it('queryNodeTree - 查询不存在的路径应返回 null', async () => {
+            const params: IQueryNodeTreeParams = { path: '/NonExistentTreeNode' };
+            const result = await NodeProxy.queryNodeTree(params);
+            expect(result).toBeNull();
+        });
+
+        it('queryNodeTree - 组件信息包含 type 和 extends', async () => {
+            // 创建一个带组件的节点
+            const createParams: ICreateByNodeTypeParams = {
+                path: '/',
+                name: 'CompTreeTestNode',
+                nodeType: NodeType.SPRITE,
+            };
+            const created = await NodeProxy.createNodeByType(createParams);
+            expect(created).toBeDefined();
+
+            const tree = await NodeProxy.queryNodeTree({ path: created!.path });
+            expect(tree).not.toBeNull();
+            expect(tree!.components.length).toBeGreaterThan(0);
+
+            for (const comp of tree!.components) {
+                expect(typeof comp.type).toBe('string');
+                expect(typeof comp.isCustom).toBe('boolean');
+                expect(typeof comp.value).toBe('string');
+                expect(Array.isArray(comp.extends)).toBe(true);
+            }
+
+            // 清理
+            await NodeProxy.deleteNode({ path: created!.path, keepWorldTransform: false });
+        });
+    });
+
+    describe('8. 节点命名规则测试 - 同名节点自动添加后缀', () => {
+        const createdNodes: INode[] = [];
+        const parentPath = '/';
+
+        afterAll(async () => {
+            for (const node of createdNodes.reverse()) {
+                try {
+                    await NodeProxy.deleteNode({ path: node.path, keepWorldTransform: false });
+                } catch (e) {
+                    console.log(`删除节点失败: ${node.path}, ${e}`);
+                }
+            }
+        });
+
+        it('createNode - 唯一名称不添加后缀', async () => {
+            const params: ICreateByNodeTypeParams = {
+                path: parentPath,
+                name: 'UniqueNode',
+                nodeType: NodeType.EMPTY,
+            };
+            const node = await NodeProxy.createNodeByType(params);
+            expect(node).toBeDefined();
+            expect(node!.name).toBe('UniqueNode');
+            expect(node!.path).toBe('UniqueNode');
+            createdNodes.push(node!);
+        });
+
+        it('createNode - 第二个同名节点添加_001后缀', async () => {
+            const params: ICreateByNodeTypeParams = {
+                path: parentPath,
+                name: 'DupNode',
+                nodeType: NodeType.EMPTY,
+            };
+            const node1 = await NodeProxy.createNodeByType(params);
+            expect(node1).toBeDefined();
+            expect(node1!.name).toBe('DupNode');
+            expect(node1!.path).toBe('DupNode');
+            createdNodes.push(node1!);
+
+            const node2 = await NodeProxy.createNodeByType(params);
+            expect(node2).toBeDefined();
+            expect(node2!.name).toBe('DupNode_001');
+            expect(node2!.path).toBe('DupNode_001');
+            createdNodes.push(node2!);
+        });
+
+        it('createNode - 多个同名节点依次添加_001,_002,...后缀', async () => {
+            const totalCount = 5;
+            const baseName = 'MultiDupNode';
+            for (let i = 0; i < totalCount; i++) {
+                const params: ICreateByNodeTypeParams = {
+                    path: parentPath,
+                    name: baseName,
+                    nodeType: NodeType.EMPTY,
+                };
+                const node = await NodeProxy.createNodeByType(params);
+                expect(node).toBeDefined();
+                const expectedName = i === 0 ? baseName : `${baseName}_${String(i).padStart(3, '0')}`;
+                expect(node!.name).toBe(expectedName);
+                expect(node!.path).toBe(expectedName);
+                createdNodes.push(node!);
+            }
+        });
+
+        it('createNode - 删除中间节点后新增应复用已删除的名称', async () => {
+            const baseName = 'GapNode';
+
+            // 添加3个同名节点: GapNode, GapNode_001, GapNode_002
+            const node0 = await NodeProxy.createNodeByType({ path: parentPath, name: baseName, nodeType: NodeType.EMPTY });
+            const node1 = await NodeProxy.createNodeByType({ path: parentPath, name: baseName, nodeType: NodeType.EMPTY });
+            const node2 = await NodeProxy.createNodeByType({ path: parentPath, name: baseName, nodeType: NodeType.EMPTY });
+            expect(node0!.path).toBe(baseName);
+            expect(node1!.path).toBe(`${baseName}_001`);
+            expect(node2!.path).toBe(`${baseName}_002`);
+
+            // 删除 _001
+            const deleteResult = await NodeProxy.deleteNode({ path: node1!.path, keepWorldTransform: false });
+            expect(deleteResult).toBeDefined();
+
+            // 再添加2个，第一个应复用 _001，第二个为 _003
+            const node3 = await NodeProxy.createNodeByType({ path: parentPath, name: baseName, nodeType: NodeType.EMPTY });
+            const node4 = await NodeProxy.createNodeByType({ path: parentPath, name: baseName, nodeType: NodeType.EMPTY });
+            expect(node3!.path).toBe(`${baseName}_001`);
+            expect(node4!.path).toBe(`${baseName}_003`);
+
+            // 清理
+            await NodeProxy.deleteNode({ path: node4!.path, keepWorldTransform: false });
+            await NodeProxy.deleteNode({ path: node3!.path, keepWorldTransform: false });
+            await NodeProxy.deleteNode({ path: node2!.path, keepWorldTransform: false });
+            await NodeProxy.deleteNode({ path: node0!.path, keepWorldTransform: false });
         });
     });
 });

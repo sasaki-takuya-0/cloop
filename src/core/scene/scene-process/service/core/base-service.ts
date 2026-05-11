@@ -27,6 +27,9 @@ export interface IServiceEvents {
     onComponentAdded?(comp: Component): void;
     onComponentRemoved?(comp: Component): void;
     onBeforeRemoveComponent?(comp: Component): void;
+    onComponentBeforeChanged?(node: Node): void;
+    onBeforeComponentAdded?(name:string, node: Node): void;
+    onComponentChanged?(name:string, opts: IChangeNodeOptions): void;
 
     // Asset events
     onAssetDeleted?(uuid: string): void;
@@ -35,6 +38,11 @@ export interface IServiceEvents {
 
     // Script events
     onScriptExecutionFinished?(): void;
+
+    // Selection events
+    onSelectionSelect?(uuid: string, uuids: string[]): void;
+    onSelectionUnselect?(uuid: string, uuids: string[]): void;
+    onSelectionClear?(): void;
 }
 
 export class BaseService<TEvents extends Record<string, any>> {

@@ -3,8 +3,8 @@ import { Node, Component, js, CCClass } from 'cc';
 import { parsingPath } from './utils';
 import AssetUtil from './asset';
 import { decodePatch, resetProperty, updatePropertyFromNull } from './decode';
-import { encodeObject, encodeComponent } from './encode';
-import { IComponent } from '../../../common';
+import { encodeObject, encodeComponent, encodeComponentForEditor } from './encode';
+import { IComponent, IComponentForEditor } from '../../../common';
 
 // import * as dumpDecode from './decode';
 const { get } = require('lodash');
@@ -35,24 +35,34 @@ class DumpUtil {
         return encodeComponent(comp);
     }
 
+    // 生成一个component的dump数据
+    dumpComponentForEditor(comp: Component): IComponentForEditor;
+    dumpComponentForEditor(comp: null | undefined): null;
+    dumpComponentForEditor(comp: Component | null | undefined) {
+        if (!comp) {
+            return null;
+        }
+        return encodeComponentForEditor(comp);
+    }
+
     /**
      * 恢复一个 dump 数据到 property
      * @param node
      * @param path
      * @param dump
      */
-    async restoreProperty(node: Node | Component, path: string, dump: any) {
+    async restoreProperty(node: Node | Component, path: string, dump: any, forEditor: boolean = false) {
         // 还原整个 component
         if (/^__comps__\.\d+$/.test(path)) {
             if (typeof dump.value === 'object') {
                 for (const key in dump.value) {
                     // @ts-ignore
-                    await decodePatch(`${path}.${key}`, dump.value[key], node);
+                    await decodePatch(`${path}.${key}`, dump.value[key], node, forEditor);
                 }
             }
         } else {
             // 还原单个属性
-            return decodePatch(path, dump, node);
+            return decodePatch(path, dump, node, forEditor);
         }
     }
 

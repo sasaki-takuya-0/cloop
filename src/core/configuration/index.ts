@@ -11,3 +11,5 @@ export {
     configurationRegistry,
     configurationManager,
 };
+
+export { ICocosConfigurationNode, ICocosConfigurationPropertySchema } from './script/metadata';

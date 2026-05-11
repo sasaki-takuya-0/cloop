@@ -6,7 +6,6 @@ import { SchemaCompPrefabInfo } from './prefab-info-schema';
 // Create component information // 创建组件信息
 export const SchemaAddComponentInfo = z.object({
     nodePath: z.string().describe('Node path'), // 节点路径
-    //component: z.enum(Object.keys(globalComponentType) as [string, ...string[]]).describe('组件类型'),
     component: z.string().describe('Component name, supports component name, component resource URL and UUID'), // 组件名称，支持组件名称、组件资源的 URL 与 UUID
 }).describe('Information for adding a component'); // 添加组件的信息
 

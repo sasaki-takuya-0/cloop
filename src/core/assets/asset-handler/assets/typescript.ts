@@ -94,7 +94,7 @@ export const TypeScriptHandler: AssetHandler = {
 
             // 替换模板内的脚本信息
             const useData = {
-                nickname: 'cloop'
+                nickname: 'cocos cli'
             };
             const replaceContents: Record<string, string> = {
                 // 获取一个可用的类名

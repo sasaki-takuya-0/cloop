@@ -24,7 +24,7 @@ async function startup() {
     }
 
     // 初始化 service-manager
-    serviceManager.initialize();
+    serviceManager.initialize(serverURL ?? '');
 
     await Engine.init(enginePath);
     // 这里 importBase 与 nativeBase 用服务器是为了让服务器转换资源真实存放的路径
@@ -49,6 +49,7 @@ async function startup() {
         // 初始化 engine 服务
         const { Service } = await import('./service/core/decorator');
         await Service.Engine.init();
+        await serviceManager.initAllServices();
     });
 
     console.log('[Scene] initEngine success');

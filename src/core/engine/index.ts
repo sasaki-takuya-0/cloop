@@ -1,10 +1,15 @@
 import fse from 'fs-extra';
+import { existsSync, readdirSync, statSync } from 'fs';
 import { EngineInfo } from './@types/public';
 import { IEngineConfig, IEngineProjectConfig, IInitEngineInfo } from './@types/config';
-import { IModuleConfig } from './@types/modules';
+import { IModuleConfig, ModuleRenderConfig } from './@types/modules';
 import { join } from 'path';
+import { cloneDeep } from 'lodash';
 import { configurationRegistry, IBaseConfiguration } from '../configuration';
 import { assetManager } from '../assets';
+import { getEngineDynamicConfigContribution, getEngineRenderConfig } from './dynamic-metadata';
+import { createEngineMetadataNodes } from './metadata';
+import i18n from '../base/i18n';
 
 /**
  * 整合 engine 的一些编译、配置读取等功能
@@ -15,6 +20,9 @@ export interface IEngine {
     getConfig(): IEngineConfig;
     init(enginePath: string): Promise<this>;
     initEngine(info: IInitEngineInfo): Promise<this>;
+    queryRenderConfig(): ModuleRenderConfig;
+    queryLayerBuiltin(): Promise<{ name: string; value: number }[]>;
+    querySortingLayerBuiltin(): Promise<ReadonlyArray<{ id: number; name: string; value: number }>>;
 }
 
 const layerMask: number[] = [];
@@ -56,10 +64,52 @@ class EngineManager implements IEngine {
             builtin: '',
         }
     };
-    private _config: IEngineConfig = this.defaultConfig;
+    private _defaultConfig: IEngineConfig = this.createFallbackDefaultConfig();
+    private _config: IEngineConfig = cloneDeep(this._defaultConfig);
     private _configInstance!: IBaseConfiguration;
 
     private get defaultConfig(): IEngineConfig {
+        return cloneDeep(this._defaultConfig);
+    }
+
+    /**
+     * 加载引擎包的 i18n 文件（.js CommonJS 模块）
+     * 将 packages/engine/editor/i18n/{lang}/*.js 注册到 ENGINE.* 命名空间
+     * 递归处理子目录（如 modules/physics.js → ENGINE.physics.*）
+     */
+    private _loadEngineI18n(enginePath: string) {
+        const i18nDir = join(enginePath, 'editor', 'i18n');
+        if (!existsSync(i18nDir)) {
+            return;
+        }
+
+        const loadDir = (dir: string, lang: string, prefix: string) => {
+            readdirSync(dir).forEach((entry) => {
+                const fullPath = join(dir, entry);
+                if (entry.endsWith('.js')) {
+                    try {
+                        const resolved = require.resolve(fullPath);
+                        const data = require(resolved);
+                        i18n.registerLanguagePatch(lang, prefix, data);
+                    } catch (error) {
+                        console.warn(`[i18n] Failed to load engine i18n: ${fullPath}`, error);
+                    }
+                } else if (statSync(fullPath).isDirectory()) {
+                    loadDir(fullPath, lang, prefix);
+                }
+            });
+        };
+
+        for (const lang of ['zh', 'en']) {
+            const langDir = join(i18nDir, lang);
+            if (!existsSync(langDir)) {
+                continue;
+            }
+            loadDir(langDir, lang, 'ENGINE');
+        }
+    }
+
+    private createFallbackDefaultConfig(): IEngineConfig {
         return {
             includeModules: [
                 '2d',
@@ -166,6 +216,25 @@ class EngineManager implements IEngine {
         };
     }
 
+    private resolveDefaultConfig(engineRoot: string): IEngineConfig {
+        const fallbackConfig = this.createFallbackDefaultConfig();
+        const contribution = getEngineDynamicConfigContribution({
+            engineRoot,
+            fallbackConfig: {
+                includeModules: fallbackConfig.includeModules,
+                flags: fallbackConfig.flags,
+                macroConfig: fallbackConfig.macroConfig,
+            },
+        });
+
+        return {
+            ...fallbackConfig,
+            includeModules: contribution.defaults.includeModules,
+            flags: contribution.defaults.flags,
+            macroConfig: contribution.defaults.macroConfig,
+        };
+    }
+
     /**
      * TODO init data in register project modules
      */
@@ -218,7 +287,16 @@ class EngineManager implements IEngine {
         this._info.native.builtin = this._info.native.path = join(enginePath, 'native');
         this._info.version = await import(join(enginePath, 'package.json')).then((pkg) => pkg.version);
         this._info.tmpDir = join(enginePath, '.temp');
-        const configInstance = await configurationRegistry.register('engine', this.defaultConfig);
+        this._loadEngineI18n(enginePath);
+        this._defaultConfig = this.resolveDefaultConfig(this._info.typescript.path);
+        this._config = this.defaultConfig;
+        const configInstance = await configurationRegistry.register('engine', {
+            defaults: this.defaultConfig,
+            nodes: () => createEngineMetadataNodes({
+                defaultConfig: this.defaultConfig,
+                engineRoot: this._info.typescript.path,
+            }),
+        });
         this._configInstance = configInstance;
         this._init = true;
         await this.updateConfig();
@@ -248,7 +326,7 @@ class EngineManager implements IEngine {
 
     async initEditorExtensions() {
         // @ts-ignore
-        globalThis.EditorExtends.init();
+        await globalThis.EditorExtends.init();
     }
 
     /**
@@ -358,6 +436,57 @@ class EngineManager implements IEngine {
         return this;
     }
 
+    async getGameConfig(serverURL: string, importBase: string, nativeBase: string, isPreview?: boolean) {
+        const { physicsConfig, macroConfig, customLayers, sortingLayers, highQuality } = this.getConfig();
+        const bundles = assetManager.queryAssets({ isBundle: true }).map((item: any) => item.meta?.userData?.bundleName ?? item.name);
+        const builtinAssets = serverURL && await this.queryInternalAssetList(this.getInfo().typescript.path);
+        return {
+            debugMode: cc.debug.DebugMode.WARN,
+            overrideSettings: {
+                engine: {
+                    builtinAssets: builtinAssets || [],
+                    macros: macroConfig,
+                    sortingLayers,
+                    customLayers: customLayers.map((layer: any) => {
+                        const index = layerMask.findIndex((num) => { return layer.value === num; });
+                        return {
+                            name: layer.name,
+                            bit: index,
+                        };
+                    }),
+                },
+                profiling: {
+                    showFPS: isPreview ? true : false,
+                },
+                screen: {
+                    frameRate: 30,
+                    exactFitScreen: true,
+                    designResolution: this.getConfig().designResolution,
+                },
+                rendering: {
+                    renderMode: 2,
+                    highQualityMode: highQuality,
+                },
+                physics: {
+                    ...physicsConfig,
+                    // 物理引擎如果没有明确设置，默认是开启的，因此需要明确定义为false
+                    enabled: serverURL ? true : false,
+                },
+                assets: {
+                    importBase: importBase,
+                    nativeBase: nativeBase,
+                    remoteBundles: ['internal', 'main'].concat(bundles),
+                    server: serverURL,
+                }
+            },
+            exactFitScreen: true,
+        };
+    }
+
+    getModules(): string[] {
+        return this.getConfig().includeModules || [];
+    }
+
     async queryInternalAssetList(enginePath: string) {
         // 添加引擎依赖的预加载内置资源到主包内
         const ccConfigJson = await fse.readJSON(join(enginePath, 'cc.config.json'));
@@ -376,6 +505,31 @@ class EngineManager implements IEngine {
      */
     queryModuleConfig() {
         return this.moduleConfigCache;
+    }
+
+    queryRenderConfig(): ModuleRenderConfig {
+        if (!this._init) {
+            throw new Error('Engine not init');
+        }
+        return getEngineRenderConfig(this._info.typescript.path);
+    }
+
+    async queryLayerBuiltin() {
+        const { Layers } = await import('cc');
+
+        const LAYER_NONE = 0;
+        const LAYER_ALL = 0xffffffff;
+        const entries = Object.entries(Layers.Enum) as [string, number][];
+
+        return entries
+            .filter(([, value]) => value !== LAYER_NONE && value !== LAYER_ALL)
+            .map(([name, value]) => ({ name, value }));
+    }
+
+    async querySortingLayerBuiltin() {
+        const { SortingLayers } = await import('cc');
+
+        return SortingLayers.getBuiltinLayers();
     }
 }
 
