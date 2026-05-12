@@ -1,6 +1,6 @@
 ---
 name: cloop-play-mode
-description: "Control Cocos Creator editor play mode (start/stop preview). Use when: starting play mode for testing, stopping preview, toggling play state. Key options: --action (play/stop)."
+description: "Control Cocos Creator editor play mode (start/stop preview). Use when: starting play mode for testing, stopping preview, toggling play state. Key options: --action (play/stop), --no-clear-console, --no-refresh-assets."
 ---
 
 # cloop play-mode
@@ -18,6 +18,8 @@ cloop play-mode --project-path <path> --action <action> [options]
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `--action <action>` | string | - | Action to perform: `play` or `stop` (required) |
+| `--no-clear-console` | flag | clear on play | Skip clearing the console before `play`. Default: コンソールを自動でクリアしてから play する（`stop` 時は無効） |
+| `--no-refresh-assets` | flag | refresh on play | Skip refreshing `db://assets` before `play`. Default: スクリプト・画像・シェーダ等の編集を取り込むため play 前に asset refresh する（`stop` 時は無効） |
 
 ## Global Options
 
@@ -54,5 +56,7 @@ cloop play-mode --project-path /path/to/project --action play --json
 ## Notes
 
 - `play` でプレビュー開始、`stop` でプレビュー停止
+- `play` 実行時はコンソールを自動でクリアする（clear on play）。前回のログ残りを避けるため。スキップしたい場合は `--no-clear-console`
+- `play` 実行時は `db://assets` 全体を自動で refresh する。スクリプト・画像・シェーダ等の編集を取り込むため。手動で `cloop asset refresh` を呼ばなくて済む。スキップしたい場合は `--no-refresh-assets`
 - Unity の uloop と異なり `pause` アクションは存在しない
 - タイムアウトは `play` が30秒、`stop` が10秒
