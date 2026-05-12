@@ -94,3 +94,81 @@ cloop execute-script --project-path /path/to/project --code 'cc.director.getScen
 - コードは式として評価され、最後の式の値が `result` として返る
 - `edit` モードの scene script methods は同期関数のみ対応。async/Promise を返してもフレームワークは await しない
 - `edit` モードでコード内の `return` 値は自動で `JSON.stringify` される。コード内で二重に `JSON.stringify` しないこと
+
+## 実用ワークフロー：ランタイム動作の自動再現
+
+「コード修正 → preview 起動 → 特定の処理を発火 → ログ取得」を自動化したいときの定型。
+
+### 1. play 起動後は scene ロードまで必ずポーリング
+
+`cloop play-mode --action play` 直後に execute-script を叩くと `cc.director.getScene()` が `null` を返すことが多い。preview process is ready ログが出ても、実シーンの読み込み完了まで数秒〜十数秒のラグがある。
+
+```bash
+# scene 名が取れるまで 2 秒間隔でポーリング
+until cloop execute-script --project-path <path> --mode play \
+  --code 'return cc?.director?.getScene()?.name ?? null' 2>&1 | grep -q '"[^"]'; do
+  sleep 2
+done
+```
+
+固定 sleep（5 秒 / 30 秒など）は不安定。ポーリング推奨。
+
+### 2. シーン上のコンポーネントは深さ優先で探す
+
+シーン全体を再帰探索する小型 finder を毎回書く。`cc.find('/Canvas/Foo')` はノード path が壊れやすいので避ける。
+
+```js
+const scene = cc.director.getScene();
+function findComp(node, ctorName) {
+    if (!node) return null;
+    for (const c of (node._components ?? [])) {
+        if (c?.constructor?.name === ctorName) return c;
+    }
+    for (const child of (node.children ?? [])) {
+        const r = findComp(child, ctorName); if (r) return r;
+    }
+    return null;
+}
+const vm = findComp(scene, 'PuzzleBoardVM');
+```
+
+### 3. 発火 → 完了待ち → ログ取得
+
+UI イベント（長押し、ボタンクリック等）を手動でやる代わりに **public method を直接呼ぶ**のが最短。トリガー後はログのキーワード出現でポーリング。
+
+```bash
+# 発火
+cloop execute-script --project-path <path> --mode play --code '<find + 発火>'
+
+# 完了ログ出現までポーリング（最大 80 秒）
+for i in $(seq 1 40); do
+  out=$(cloop get-logs --project-path <path> --source preview \
+    --search-text "Solver result" --max-count 1 2>&1)
+  if echo "$out" | grep -q "Solver result"; then break; fi
+  sleep 2
+done
+
+# 関連ログ取得
+cloop get-logs --project-path <path> --source preview \
+  --search-text "Solver" --max-count 50
+```
+
+### 4. ログ取得時の注意
+
+- `get-logs --search-text` は **単純な部分文字列マッチ**。`"A\|B"` の OR は効かない。1 ワードに絞るか複数回呼ぶ
+- preview のログは `--source preview` で絞る。default だと editor 側のノイズが混ざる
+- 自動クリア前に `cloop clear-console` で過去ログを消すと、ループの 2 回目以降で「前の result が当たる」事故を防げる
+
+### 5. edit モードで非同期 API を叩きたい
+
+`Editor.Message.request(...)` は Promise を返すが edit モードは await しない → 結果が `{}` で隠れる。代替策:
+
+- 結果を `cce.profile` などに保存して後続で読み出す
+- 一時ファイルに `fs.writeFileSync` で書き出す
+- 同期版の API があるか探す（`Editor.Message.send` の broadcast 経由など）
+
+### 6. `cloop play-mode --action play` の制約
+
+- 内部 state を切り替えるだけで Editor 上の Preview ボタン表示は同期しない
+- そのため Editor 上から「停止」できない → 必ず `cloop play-mode --action stop` で停止する
+- preview ウィンドウは Editor 内のゲームビューに表示される（外部ブラウザは使わない前提）
